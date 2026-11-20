@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://scenes/intro_video.tscn)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://scenes/intro_video.tscn"
+    }
+  ],
+  "id": "001364",
+  "timestamp": 1794861915.0,
+  "tool": "write_file"
+}

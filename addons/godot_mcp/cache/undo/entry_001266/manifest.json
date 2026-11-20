@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://scripts/light_magic.gd)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001266/files/scripts/light_magic.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/light_magic.gd"
+    }
+  ],
+  "id": "001266",
+  "timestamp": 1794797995.0,
+  "tool": "write_file"
+}

@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://scripts/intro_video.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://scripts/intro_video.gd"
+    }
+  ],
+  "id": "001363",
+  "timestamp": 1794861913.0,
+  "tool": "write_file"
+}

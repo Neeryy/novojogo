@@ -1,0 +1,13 @@
+{
+  "args_summary": "add_node(scene_path=res://scenes/main.tscn, node_name=Tochas, node_type=Node2D)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001335/files/scenes/main.tscn",
+      "kind": "snapshot",
+      "path": "res://scenes/main.tscn"
+    }
+  ],
+  "id": "001335",
+  "timestamp": 1794809684.0,
+  "tool": "add_node"
+}

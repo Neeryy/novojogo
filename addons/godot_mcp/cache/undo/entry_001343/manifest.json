@@ -1,0 +1,13 @@
+{
+  "args_summary": "set_node_properties(scene_path=res://scenes/main.tscn, node_path=Tochas/Tocha4)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001343/files/scenes/main.tscn",
+      "kind": "snapshot",
+      "path": "res://scenes/main.tscn"
+    }
+  ],
+  "id": "001343",
+  "timestamp": 1794809818.0,
+  "tool": "set_node_properties"
+}

@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://scripts/stall.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://scripts/stall.gd"
+    }
+  ],
+  "id": "001346",
+  "timestamp": 1794809827.0,
+  "tool": "write_file"
+}

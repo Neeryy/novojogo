@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://scripts/main_menu.gd)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001288/files/scripts/main_menu.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/main_menu.gd"
+    }
+  ],
+  "id": "001288",
+  "timestamp": 1794803924.0,
+  "tool": "write_file"
+}

@@ -1,0 +1,13 @@
+{
+  "args_summary": "edit_script",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001349/files/scripts/torch.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/torch.gd"
+    }
+  ],
+  "id": "001349",
+  "timestamp": 1794810010.0,
+  "tool": "edit_script"
+}

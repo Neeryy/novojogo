@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://scripts/sign.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://scripts/sign.gd"
+    }
+  ],
+  "id": "001332",
+  "timestamp": 1794809626.0,
+  "tool": "write_file"
+}

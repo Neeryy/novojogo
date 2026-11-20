@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://scripts/light_magic.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://scripts/light_magic.gd"
+    }
+  ],
+  "id": "001240",
+  "timestamp": 1794794132.0,
+  "tool": "write_file"
+}

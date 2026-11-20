@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://tmp_copy.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://tmp_copy.gd"
+    }
+  ],
+  "id": "001400",
+  "timestamp": 1795042702.0,
+  "tool": "write_file"
+}

@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://scripts/chest.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://scripts/chest.gd"
+    }
+  ],
+  "id": "001250",
+  "timestamp": 1794794424.0,
+  "tool": "write_file"
+}

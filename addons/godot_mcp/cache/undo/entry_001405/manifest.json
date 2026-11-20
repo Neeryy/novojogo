@@ -1,0 +1,13 @@
+{
+  "args_summary": "delete_file(path=res://tmp_copy.gd)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001405/files/tmp_copy.gd",
+      "kind": "deleted",
+      "path": "res://tmp_copy.gd"
+    }
+  ],
+  "id": "001405",
+  "timestamp": 1795042739.0,
+  "tool": "delete_file"
+}

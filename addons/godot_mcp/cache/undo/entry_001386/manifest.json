@@ -1,0 +1,13 @@
+{
+  "args_summary": "edit_script",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001386/files/scripts/prologo.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/prologo.gd"
+    }
+  ],
+  "id": "001386",
+  "timestamp": 1794863217.0,
+  "tool": "edit_script"
+}
