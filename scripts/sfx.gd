@@ -64,7 +64,9 @@ func _stream(n: String) -> AudioStream:
 	if not _cache.has(n):
 		var list: Array = []
 		if ResourceLoader.exists(DIR + n + ".ogg"):
-			list.append(load(DIR + n + ".ogg"))
+			var s = load(DIR + n + ".ogg")
+			if s:
+				list.append(s)
 		var i := 0
 		while ResourceLoader.exists(DIR + "%s_%d.ogg" % [n, i]):
 			list.append(load(DIR + "%s_%d.ogg" % [n, i]))

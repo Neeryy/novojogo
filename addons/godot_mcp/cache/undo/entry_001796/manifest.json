@@ -1,0 +1,13 @@
+{
+  "args_summary": "edit_script",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001796/files/scripts/arvore_sagrada.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/arvore_sagrada.gd"
+    }
+  ],
+  "id": "001796",
+  "timestamp": 1795579675.0,
+  "tool": "edit_script"
+}

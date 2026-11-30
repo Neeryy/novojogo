@@ -1,0 +1,13 @@
+{
+  "args_summary": "delete_file(path=res://assets/audio/sfx/slime_hurt.ogg.import)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001846/files/assets/audio/sfx/slime_hurt.ogg.import",
+      "kind": "deleted",
+      "path": "res://assets/audio/sfx/slime_hurt.ogg.import"
+    }
+  ],
+  "id": "001846",
+  "timestamp": 1795586980.0,
+  "tool": "delete_file"
+}

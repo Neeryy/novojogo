@@ -1,0 +1,13 @@
+{
+  "args_summary": "edit_script",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001811/files/tools/ver_textura.gd",
+      "kind": "snapshot",
+      "path": "res://tools/ver_textura.gd"
+    }
+  ],
+  "id": "001811",
+  "timestamp": 1795583017.0,
+  "tool": "edit_script"
+}

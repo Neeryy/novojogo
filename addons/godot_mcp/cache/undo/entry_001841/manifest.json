@@ -1,0 +1,13 @@
+{
+  "args_summary": "delete_file(path=res://assets/audio/sfx/enemy_die.ogg.import)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001841/files/assets/audio/sfx/enemy_die.ogg.import",
+      "kind": "deleted",
+      "path": "res://assets/audio/sfx/enemy_die.ogg.import"
+    }
+  ],
+  "id": "001841",
+  "timestamp": 1795586976.0,
+  "tool": "delete_file"
+}

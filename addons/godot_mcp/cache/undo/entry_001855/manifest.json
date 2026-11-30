@@ -1,0 +1,13 @@
+{
+  "args_summary": "add_node(scene_path=res://scenes/main.tscn, node_name=Passagens, node_type=Node2D)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001855/files/scenes/main.tscn",
+      "kind": "snapshot",
+      "path": "res://scenes/main.tscn"
+    }
+  ],
+  "id": "001855",
+  "timestamp": 1795623853.0,
+  "tool": "add_node"
+}

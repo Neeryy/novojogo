@@ -1,0 +1,17 @@
+{
+  "args_summary": "rename_file(old_path=res://assets/music/_baixado/boss_battle_#2_metal_loop.wav, new_path=res://assets/music/chefe_devorador_intro.wav)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001806/files/assets/music/_baixado/boss_battle_#2_metal_loop.wav",
+      "kind": "deleted",
+      "path": "res://assets/music/_baixado/boss_battle_#2_metal_loop.wav"
+    },
+    {
+      "kind": "created",
+      "path": "res://assets/music/chefe_devorador_intro.wav"
+    }
+  ],
+  "id": "001806",
+  "timestamp": 1795582888.0,
+  "tool": "rename_file"
+}

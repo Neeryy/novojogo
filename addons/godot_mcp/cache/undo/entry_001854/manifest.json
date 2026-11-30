@@ -1,0 +1,13 @@
+{
+  "args_summary": "edit_script",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001854/files/scripts/chegada.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/chegada.gd"
+    }
+  ],
+  "id": "001854",
+  "timestamp": 1795623845.0,
+  "tool": "edit_script"
+}

@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://scripts/poderes.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://scripts/poderes.gd"
+    }
+  ],
+  "id": "001862",
+  "timestamp": 1795624860.0,
+  "tool": "write_file"
+}

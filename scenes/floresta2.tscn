@@ -1,0 +1,656 @@
+[gd_scene format=3 uid="uid://djv4bwvesd0ra"]
+
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1"]
+[ext_resource type="Script" uid="uid://xm06px03d48x" path="res://scripts/enemy.gd" id="6"]
+[ext_resource type="Script" uid="uid://kthyrgvqiimb" path="res://scripts/rain.gd" id="7"]
+[ext_resource type="Script" uid="uid://ds4hpvmxfhut2" path="res://scripts/toca_raizes.gd" id="18_mktsf"]
+[ext_resource type="Script" uid="uid://uhay7v6eite1" path="res://scripts/porta.gd" id="19_qkfvj"]
+[ext_resource type="Script" uid="uid://dq00gmq2qt0f2" path="res://scripts/chegada.gd" id="20_ghi7b"]
+[ext_resource type="Script" uid="uid://k52rhvjqinlt" path="res://scripts/altar.gd" id="21_3rntx"]
+[ext_resource type="Script" uid="uid://bvqge3qd8xtb4" path="res://scripts/fragmento_vida.gd" id="22_1hb6w"]
+[ext_resource type="Script" uid="uid://clpgjnnmn2nqd" path="res://scripts/chest.gd" id="ch"]
+[ext_resource type="Script" uid="uid://btyvp8nmdg3q4" path="res://scripts/espinhos.gd" id="esp"]
+[ext_resource type="Texture2D" uid="uid://cpb8yy56mqntl" path="res://assets/forest_dark/sky.png" id="f0"]
+[ext_resource type="Texture2D" uid="uid://bcjoc32rqokot" path="res://assets/forest_dark/mountains2.png" id="f2"]
+[ext_resource type="Texture2D" uid="uid://jq1f0i8wu7tb" path="res://assets/forest_dark/trees_far2.png" id="f3"]
+[ext_resource type="Texture2D" uid="uid://dd43mrtpgn5no" path="res://assets/forest_dark/trees_mid2.png" id="f4"]
+[ext_resource type="Texture2D" uid="uid://dpd05yph61d1g" path="res://assets/forest_dark/ground2.png" id="f5"]
+[ext_resource type="Script" uid="uid://doerv8yhuyrvw" path="res://scripts/floresta2.gd" id="fl2"]
+[ext_resource type="PackedScene" path="res://scenes/plataforma.tscn" id="plat"]
+[ext_resource type="Script" uid="uid://btc033l13mt3w" path="res://scripts/pause_menu.gd" id="pm"]
+[ext_resource type="Script" uid="uid://e0i0m0k06j6g" path="res://scripts/readable_sign.gd" id="rs"]
+[ext_resource type="Script" uid="uid://dm6cbsrkxn5ga" path="res://scripts/segredo.gd" id="seg"]
+[ext_resource type="Script" uid="uid://dahng8a5mxnwe" path="res://scripts/torch.gd" id="tc"]
+[ext_resource type="Script" uid="uid://dd3eufcja0rgy" path="res://scripts/weather.gd" id="wt"]
+
+[sub_resource type="RectangleShape2D" id="Rect_Floor"]
+size = Vector2(12400, 40)
+
+[sub_resource type="RectangleShape2D" id="Rect_Wall"]
+size = Vector2(40, 4000)
+
+[node name="Floresta2" type="Node2D" unique_id=1613959528]
+script = ExtResource("fl2")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=784192617]
+color = Color(0.78, 0.8, 0.95, 1)
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=439280889]
+z_index = -30
+offset_left = -40000.0
+offset_top = -3000.0
+offset_right = 40000.0
+offset_bottom = 1500.0
+color = Color(0.07, 0.06, 0.16, 1)
+
+[node name="SkyParallax" type="Parallax2D" parent="." unique_id=1906293880]
+z_index = -20
+scroll_scale = Vector2(0, 0)
+
+[node name="Sky" type="Sprite2D" parent="SkyParallax" unique_id=1764932492]
+texture_filter = 1
+position = Vector2(-80, -60)
+scale = Vector2(4.3, 4.3)
+texture = ExtResource("f0")
+centered = false
+
+[node name="MountainsParallax" type="Parallax2D" parent="." unique_id=1848034482]
+z_index = -18
+scroll_scale = Vector2(0.15, 0.3)
+repeat_size = Vector2(560, 0)
+repeat_times = 12
+
+[node name="Img" type="Sprite2D" parent="MountainsParallax" unique_id=2008805410]
+texture_filter = 1
+position = Vector2(-280, -84)
+scale = Vector2(2, 2)
+texture = ExtResource("f2")
+centered = false
+
+[node name="TreesFarParallax" type="Parallax2D" parent="." unique_id=781756463]
+z_index = -16
+scroll_scale = Vector2(0.35, 0.55)
+repeat_size = Vector2(560, 0)
+repeat_times = 12
+
+[node name="Img" type="Sprite2D" parent="TreesFarParallax" unique_id=1643960513]
+texture_filter = 1
+position = Vector2(-280, -84)
+scale = Vector2(2, 2)
+texture = ExtResource("f3")
+centered = false
+
+[node name="TreesMidParallax" type="Parallax2D" parent="." unique_id=1144268285]
+z_index = -14
+scroll_scale = Vector2(0.6, 0.8)
+repeat_size = Vector2(616, 0)
+repeat_times = 12
+
+[node name="Img" type="Sprite2D" parent="TreesMidParallax" unique_id=1362677153]
+texture_filter = 1
+position = Vector2(-308, -333.2)
+scale = Vector2(2.2, 2.2)
+texture = ExtResource("f4")
+centered = false
+
+[node name="GroundParallax" type="Parallax2D" parent="." unique_id=537825909]
+z_index = -5
+repeat_size = Vector2(560, 0)
+repeat_times = 14
+
+[node name="Ground" type="Sprite2D" parent="GroundParallax" unique_id=754538673]
+texture_filter = 1
+position = Vector2(-280, 98)
+scale = Vector2(2, 2)
+texture = ExtResource("f5")
+centered = false
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1491612733]
+position = Vector2(4500, 300)
+
+[node name="Shape" type="CollisionShape2D" parent="Floor" unique_id=691046823]
+shape = SubResource("Rect_Floor")
+
+[node name="WallLeft" type="StaticBody2D" parent="." unique_id=1183351347]
+position = Vector2(-1500, -500)
+
+[node name="Shape" type="CollisionShape2D" parent="WallLeft" unique_id=1911547032]
+shape = SubResource("Rect_Wall")
+
+[node name="WallRight" type="StaticBody2D" parent="." unique_id=1025256559]
+position = Vector2(10500, -500)
+
+[node name="Shape" type="CollisionShape2D" parent="WallRight" unique_id=1061354386]
+shape = SubResource("Rect_Wall")
+
+[node name="Plataformas" type="Node2D" parent="." unique_id=1648594092]
+
+[node name="A1" parent="Plataformas" unique_id=923653318 instance=ExtResource("plat")]
+position = Vector2(-650, 190)
+
+[node name="A2" parent="Plataformas" unique_id=1126361922 instance=ExtResource("plat")]
+position = Vector2(-380, 95)
+
+[node name="A3" parent="Plataformas" unique_id=847625770 instance=ExtResource("plat")]
+position = Vector2(-650, 0)
+tipo = "pequena"
+
+[node name="A4" parent="Plataformas" unique_id=1101745240 instance=ExtResource("plat")]
+position = Vector2(-920, -95)
+
+[node name="A5" parent="Plataformas" unique_id=1898585480 instance=ExtResource("plat")]
+position = Vector2(-1240, -190)
+tipo = "pequena"
+
+[node name="A0" parent="Plataformas" unique_id=209764010 instance=ExtResource("plat")]
+position = Vector2(760, 170)
+tipo = "pequena"
+
+[node name="B1" parent="Plataformas" unique_id=1832218742 instance=ExtResource("plat")]
+position = Vector2(1100, 190)
+
+[node name="B2" parent="Plataformas" unique_id=908001891 instance=ExtResource("plat")]
+position = Vector2(1400, 150)
+tipo = "pequena"
+
+[node name="B3" parent="Plataformas" unique_id=1473814538 instance=ExtResource("plat")]
+position = Vector2(1680, 150)
+tipo = "quebra"
+
+[node name="B4" parent="Plataformas" unique_id=1617398533 instance=ExtResource("plat")]
+position = Vector2(1980, 110)
+tipo = "pequena"
+
+[node name="B5" parent="Plataformas" unique_id=308796618 instance=ExtResource("plat")]
+position = Vector2(2250, 110)
+tipo = "movel"
+mover = Vector2(380, 0)
+tempo = 2.2
+
+[node name="B6" parent="Plataformas" unique_id=973186259 instance=ExtResource("plat")]
+position = Vector2(2950, 150)
+tipo = "pequena"
+
+[node name="B7" parent="Plataformas" unique_id=410436102 instance=ExtResource("plat")]
+position = Vector2(3250, 200)
+
+[node name="C1" parent="Plataformas" unique_id=686443370 instance=ExtResource("plat")]
+position = Vector2(1650, 55)
+tipo = "pequena"
+
+[node name="C2" parent="Plataformas" unique_id=1005667790 instance=ExtResource("plat")]
+position = Vector2(1930, -40)
+
+[node name="C3" parent="Plataformas" unique_id=801044010 instance=ExtResource("plat")]
+position = Vector2(2230, -130)
+tipo = "quebra"
+
+[node name="C4" parent="Plataformas" unique_id=1822965273 instance=ExtResource("plat")]
+position = Vector2(2520, -220)
+tipo = "pequena"
+
+[node name="C5" parent="Plataformas" unique_id=1865799518 instance=ExtResource("plat")]
+position = Vector2(2800, -300)
+tipo = "pequena"
+
+[node name="D1" parent="Plataformas" unique_id=257044750 instance=ExtResource("plat")]
+position = Vector2(3700, 190)
+
+[node name="D2" parent="Plataformas" unique_id=1746677910 instance=ExtResource("plat")]
+position = Vector2(3980, 95)
+
+[node name="D3" parent="Plataformas" unique_id=339219447 instance=ExtResource("plat")]
+position = Vector2(3700, 0)
+tipo = "pequena"
+
+[node name="D4" parent="Plataformas" unique_id=923878871 instance=ExtResource("plat")]
+position = Vector2(3980, -95)
+
+[node name="D5" parent="Plataformas" unique_id=1168745264 instance=ExtResource("plat")]
+position = Vector2(4330, -95)
+tipo = "movel"
+mover = Vector2(0, -330)
+tempo = 3.0
+
+[node name="D6" parent="Plataformas" unique_id=342340203 instance=ExtResource("plat")]
+position = Vector2(4650, -420)
+
+[node name="D7" parent="Plataformas" unique_id=783726243 instance=ExtResource("plat")]
+position = Vector2(4400, -525)
+tipo = "pequena"
+
+[node name="D8" parent="Plataformas" unique_id=1128632766 instance=ExtResource("plat")]
+position = Vector2(4680, -620)
+
+[node name="D9" parent="Plataformas" unique_id=393430937 instance=ExtResource("plat")]
+position = Vector2(4400, -715)
+tipo = "quebra"
+
+[node name="D10" parent="Plataformas" unique_id=1343871524 instance=ExtResource("plat")]
+position = Vector2(4100, -810)
+tipo = "pequena"
+
+[node name="D11" parent="Plataformas" unique_id=1241439358 instance=ExtResource("plat")]
+position = Vector2(3820, -900)
+
+[node name="E1" parent="Plataformas" unique_id=1088744147 instance=ExtResource("plat")]
+position = Vector2(5000, -640)
+tipo = "pequena"
+
+[node name="E2" parent="Plataformas" unique_id=916420644 instance=ExtResource("plat")]
+position = Vector2(5300, -640)
+tipo = "movel"
+mover = Vector2(420, 0)
+tempo = 2.6
+
+[node name="E3" parent="Plataformas" unique_id=1122674287 instance=ExtResource("plat")]
+position = Vector2(6000, -600)
+
+[node name="E4" parent="Plataformas" unique_id=1416080367 instance=ExtResource("plat")]
+position = Vector2(6300, -690)
+tipo = "pequena"
+
+[node name="E5" parent="Plataformas" unique_id=2042935887 instance=ExtResource("plat")]
+position = Vector2(6600, -780)
+
+[node name="F1" parent="Plataformas" unique_id=828920138 instance=ExtResource("plat")]
+position = Vector2(7000, -700)
+
+[node name="F2" parent="Plataformas" unique_id=1673627868 instance=ExtResource("plat")]
+position = Vector2(7000, -540)
+
+[node name="F3" parent="Plataformas" unique_id=37994691 instance=ExtResource("plat")]
+position = Vector2(7000, -380)
+
+[node name="F4" parent="Plataformas" unique_id=1890988081 instance=ExtResource("plat")]
+position = Vector2(7000, -220)
+
+[node name="F5" parent="Plataformas" unique_id=1949795311 instance=ExtResource("plat")]
+position = Vector2(7000, -60)
+
+[node name="F6" parent="Plataformas" unique_id=212661878 instance=ExtResource("plat")]
+position = Vector2(7000, 100)
+
+[node name="K1" parent="Plataformas" unique_id=514162460 instance=ExtResource("plat")]
+position = Vector2(5000, 170)
+tipo = "pequena"
+
+[node name="K2" parent="Plataformas" unique_id=233852477 instance=ExtResource("plat")]
+position = Vector2(6000, 170)
+tipo = "pequena"
+
+[node name="H1" parent="Plataformas" unique_id=211240602 instance=ExtResource("plat")]
+position = Vector2(8450, 200)
+tipo = "movel"
+mover = Vector2(380, 0)
+tempo = 2.4
+
+[node name="H2" parent="Plataformas" unique_id=1354909269 instance=ExtResource("plat")]
+position = Vector2(8950, 150)
+tipo = "pequena"
+
+[node name="H3" parent="Plataformas" unique_id=1570944958 instance=ExtResource("plat")]
+position = Vector2(9230, 110)
+tipo = "quebra"
+
+[node name="H4" parent="Plataformas" unique_id=1641966895 instance=ExtResource("plat")]
+position = Vector2(9560, 190)
+
+[node name="H5" parent="Plataformas" unique_id=858328066 instance=ExtResource("plat")]
+position = Vector2(8700, 50)
+tipo = "pequena"
+
+[node name="H6" parent="Plataformas" unique_id=120662025 instance=ExtResource("plat")]
+position = Vector2(8980, -50)
+
+[node name="H7" parent="Plataformas" unique_id=1496627129 instance=ExtResource("plat")]
+position = Vector2(9300, -50)
+tipo = "movel"
+mover = Vector2(0, -300)
+tempo = 2.6
+
+[node name="H8" parent="Plataformas" unique_id=86306168 instance=ExtResource("plat")]
+position = Vector2(9620, -360)
+
+[node name="I1" parent="Plataformas" unique_id=2105443533 instance=ExtResource("plat")]
+position = Vector2(9950, 190)
+tipo = "pequena"
+
+[node name="I2" parent="Plataformas" unique_id=868380861 instance=ExtResource("plat")]
+position = Vector2(10200, 100)
+tipo = "pequena"
+
+[node name="I3" parent="Plataformas" unique_id=26437091 instance=ExtResource("plat")]
+position = Vector2(10340, 5)
+tipo = "pequena"
+
+[node name="I4" parent="Plataformas" unique_id=1602092949 instance=ExtResource("plat")]
+position = Vector2(10100, -90)
+tipo = "pequena"
+
+[node name="I5" parent="Plataformas" unique_id=843401745 instance=ExtResource("plat")]
+position = Vector2(10340, -185)
+
+[node name="X1_SoComPuloDuplo" parent="Plataformas" unique_id=58583836 instance=ExtResource("plat")]
+position = Vector2(-650, -270)
+tipo = "pequena"
+
+[node name="Player" parent="." unique_id=854546331 instance=ExtResource("1")]
+modulate = Color(0.72, 0.78, 1, 1)
+position = Vector2(-1380, 180)
+scale = Vector2(1.5, 1.5)
+
+[node name="PlacaSubida" type="Node2D" parent="." unique_id=1518549849]
+position = Vector2(-1150, 282)
+script = ExtResource("rs")
+title = "FLORESTA ALTA"
+message = "As copas guardam o que a vila escondeu antes do fogo.
+Dizem que há tesouros onde a folhagem é mais fechada...
+Cuidado com os espinheiros e com as gosmas."
+
+[node name="Espinhos" type="Node2D" parent="." unique_id=1859296186]
+
+[node name="Esp0" type="Node2D" parent="Espinhos" unique_id=2035077380]
+position = Vector2(760, 280)
+script = ExtResource("esp")
+largura = 140.0
+
+[node name="Esp1" type="Node2D" parent="Espinhos" unique_id=271002436]
+position = Vector2(2200, 280)
+script = ExtResource("esp")
+largura = 1900.0
+
+[node name="Esp2" type="Node2D" parent="Espinhos" unique_id=550615136]
+position = Vector2(5000, 280)
+script = ExtResource("esp")
+largura = 260.0
+
+[node name="Esp3" type="Node2D" parent="Espinhos" unique_id=622573188]
+position = Vector2(6000, 280)
+script = ExtResource("esp")
+
+[node name="Esp4" type="Node2D" parent="Espinhos" unique_id=1561476595]
+position = Vector2(8950, 280)
+script = ExtResource("esp")
+largura = 1100.0
+
+[node name="Esp5" type="Node2D" parent="Espinhos" unique_id=1550665182]
+position = Vector2(4650, -430)
+script = ExtResource("esp")
+largura = 90.0
+
+[node name="Gosmas" type="Node2D" parent="." unique_id=1116292880]
+
+[node name="G1" type="CharacterBody2D" parent="Gosmas" unique_id=1556269447]
+position = Vector2(-200, 279)
+script = ExtResource("6")
+kind = "slime"
+
+[node name="G2" type="CharacterBody2D" parent="Gosmas" unique_id=893541326]
+position = Vector2(450, 279)
+script = ExtResource("6")
+kind = "slime"
+
+[node name="G3" type="CharacterBody2D" parent="Gosmas" unique_id=1284465742]
+position = Vector2(-380, 84)
+script = ExtResource("6")
+kind = "slime"
+patrol_distance = 60.0
+
+[node name="G4" type="CharacterBody2D" parent="Gosmas" unique_id=1456310908]
+position = Vector2(1930, -51)
+script = ExtResource("6")
+kind = "slime"
+patrol_distance = 60.0
+
+[node name="G5" type="CharacterBody2D" parent="Gosmas" unique_id=1928470816]
+position = Vector2(3250, 189)
+script = ExtResource("6")
+kind = "slime"
+patrol_distance = 70.0
+
+[node name="G6" type="CharacterBody2D" parent="Gosmas" unique_id=1160291868]
+position = Vector2(3980, -106)
+script = ExtResource("6")
+kind = "slime"
+patrol_distance = 60.0
+
+[node name="G7" type="CharacterBody2D" parent="Gosmas" unique_id=2011603545]
+position = Vector2(3880, -911)
+script = ExtResource("6")
+kind = "slime"
+patrol_distance = 40.0
+
+[node name="G8" type="CharacterBody2D" parent="Gosmas" unique_id=733568583]
+position = Vector2(7000, -391)
+script = ExtResource("6")
+kind = "slime"
+patrol_distance = 60.0
+
+[node name="G9" type="CharacterBody2D" parent="Gosmas" unique_id=922518762]
+position = Vector2(7000, -71)
+script = ExtResource("6")
+kind = "slime"
+patrol_distance = 60.0
+
+[node name="G10" type="CharacterBody2D" parent="Gosmas" unique_id=1387420330]
+position = Vector2(4300, 279)
+script = ExtResource("6")
+kind = "slime"
+
+[node name="G11" type="CharacterBody2D" parent="Gosmas" unique_id=441998441]
+position = Vector2(5500, 279)
+script = ExtResource("6")
+kind = "slime"
+
+[node name="G12" type="CharacterBody2D" parent="Gosmas" unique_id=1959427488]
+position = Vector2(7500, 279)
+script = ExtResource("6")
+kind = "slime"
+patrol_distance = 120.0
+
+[node name="G13" type="CharacterBody2D" parent="Gosmas" unique_id=1769011994]
+position = Vector2(8200, 279)
+script = ExtResource("6")
+kind = "slime"
+patrol_distance = 100.0
+
+[node name="G14" type="CharacterBody2D" parent="Gosmas" unique_id=1714063806]
+position = Vector2(9800, 279)
+script = ExtResource("6")
+kind = "slime"
+patrol_distance = 100.0
+
+[node name="G15" type="CharacterBody2D" parent="Gosmas" unique_id=614661440]
+position = Vector2(10150, 279)
+script = ExtResource("6")
+kind = "slime"
+patrol_distance = 100.0
+
+[node name="GB1" type="CharacterBody2D" parent="Gosmas" unique_id=1934298064]
+position = Vector2(3450, 279)
+script = ExtResource("6")
+kind = "slime"
+patrol_distance = 100.0
+big = true
+
+[node name="GB2" type="CharacterBody2D" parent="Gosmas" unique_id=1053174533]
+position = Vector2(4590, -431)
+script = ExtResource("6")
+kind = "slime"
+patrol_distance = 40.0
+big = true
+
+[node name="GB3" type="CharacterBody2D" parent="Gosmas" unique_id=1784232042]
+position = Vector2(6500, 279)
+script = ExtResource("6")
+kind = "slime"
+patrol_distance = 120.0
+big = true
+
+[node name="GB4" type="CharacterBody2D" parent="Gosmas" unique_id=86950700]
+position = Vector2(7900, 279)
+script = ExtResource("6")
+kind = "slime"
+patrol_distance = 100.0
+big = true
+
+[node name="GB5" type="CharacterBody2D" parent="Gosmas" unique_id=1635929677]
+position = Vector2(9580, -371)
+script = ExtResource("6")
+kind = "slime"
+patrol_distance = 40.0
+big = true
+
+[node name="Baus" type="Node2D" parent="." unique_id=1214843361]
+
+[node name="BauSecretoEntrada" type="Node2D" parent="Baus" unique_id=2088774938]
+position = Vector2(-1270, -200)
+script = ExtResource("ch")
+contents = Array[String](["coin", "coin", "coin", "coin", "xp", "xp", "xp"])
+chest_id = "f2_b1"
+
+[node name="BauEspinhos" type="Node2D" parent="Baus" unique_id=627741846]
+position = Vector2(2780, -310)
+script = ExtResource("ch")
+contents = Array[String](["coin", "coin", "coin", "coin", "coin", "coin", "xp", "xp", "xp"])
+chest_id = "f2_b2"
+
+[node name="BauTopoTorre" type="Node2D" parent="Baus" unique_id=1284442636]
+position = Vector2(3740, -910)
+script = ExtResource("ch")
+contents = Array[String](["coin", "coin", "coin", "coin", "coin", "coin", "xp", "xp", "xp", "xp", "xp"])
+chest_id = "f2_b3"
+
+[node name="BauCopaSecreta" type="Node2D" parent="Baus" unique_id=103419660]
+position = Vector2(6660, -790)
+script = ExtResource("ch")
+contents = Array[String](["coin", "coin", "coin", "coin", "coin", "coin", "coin", "coin", "xp", "xp", "xp", "xp", "xp"])
+chest_id = "f2_b4"
+
+[node name="BauPoco" type="Node2D" parent="Baus" unique_id=211107315]
+position = Vector2(7080, -230)
+script = ExtResource("ch")
+contents = Array[String](["coin", "coin", "coin", "coin", "xp", "xp", "xp", "xp"])
+chest_id = "f2_b5"
+
+[node name="BauGalhoAlto" type="Node2D" parent="Baus" unique_id=1868107361]
+position = Vector2(9690, -370)
+script = ExtResource("ch")
+contents = Array[String](["coin", "coin", "coin", "coin", "coin", "coin", "xp", "xp", "xp", "xp", "xp"])
+chest_id = "f2_b6"
+
+[node name="BauSecretoFim" type="Node2D" parent="Baus" unique_id=659862563]
+position = Vector2(10410, -195)
+script = ExtResource("ch")
+contents = Array[String](["coin", "coin", "coin", "coin", "coin", "coin", "coin", "coin", "coin", "coin", "xp", "xp", "xp", "xp", "xp", "xp"])
+chest_id = "f2_b7"
+
+[node name="Segredos" type="Node2D" parent="." unique_id=460355990]
+
+[node name="Segredo1" type="Node2D" parent="Segredos" unique_id=1304771580]
+position = Vector2(-1500, -420)
+script = ExtResource("seg")
+tamanho = Vector2(370, 290)
+segredo_id = "f2_s1"
+
+[node name="Segredo2" type="Node2D" parent="Segredos" unique_id=67351629]
+position = Vector2(6420, -990)
+script = ExtResource("seg")
+tamanho = Vector2(560, 350)
+segredo_id = "f2_s2"
+
+[node name="Segredo3" type="Node2D" parent="Segredos" unique_id=245620257]
+position = Vector2(10120, -470)
+script = ExtResource("seg")
+tamanho = Vector2(400, 330)
+segredo_id = "f2_s3"
+
+[node name="Tochas" type="Node2D" parent="." unique_id=2025794693]
+
+[node name="Tocha0" type="Node2D" parent="Tochas" unique_id=432986180]
+position = Vector2(-1000, 282)
+script = ExtResource("tc")
+
+[node name="Tocha1" type="Node2D" parent="Tochas" unique_id=256441894]
+position = Vector2(600, 282)
+script = ExtResource("tc")
+
+[node name="Tocha2" type="Node2D" parent="Tochas" unique_id=1810575581]
+position = Vector2(3350, 282)
+script = ExtResource("tc")
+
+[node name="Tocha3" type="Node2D" parent="Tochas" unique_id=573578874]
+position = Vector2(4500, 282)
+script = ExtResource("tc")
+
+[node name="Tocha4" type="Node2D" parent="Tochas" unique_id=90159113]
+position = Vector2(5600, 282)
+script = ExtResource("tc")
+
+[node name="Tocha5" type="Node2D" parent="Tochas" unique_id=20835212]
+position = Vector2(7400, 282)
+script = ExtResource("tc")
+
+[node name="Tocha6" type="Node2D" parent="Tochas" unique_id=967186388]
+position = Vector2(8250, 282)
+script = ExtResource("tc")
+
+[node name="Tocha7" type="Node2D" parent="Tochas" unique_id=2070102362]
+position = Vector2(9800, 282)
+script = ExtResource("tc")
+
+[node name="Rain" type="Node2D" parent="." unique_id=1614810247]
+script = ExtResource("7")
+
+[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1048766334]
+script = ExtResource("pm")
+
+[node name="Weather" type="Node" parent="." unique_id=71883325]
+script = ExtResource("wt")
+
+[node name="Tocas" type="Node2D" parent="." unique_id=972724680]
+
+[node name="Toca1" type="StaticBody2D" parent="Tocas" unique_id=336606044]
+position = Vector2(150, 280)
+script = ExtResource("18_mktsf")
+
+[node name="Toca2" type="StaticBody2D" parent="Tocas" unique_id=896950956]
+position = Vector2(5450, 280)
+script = ExtResource("18_mktsf")
+largura = 300.0
+
+[node name="Toca3" type="StaticBody2D" parent="Tocas" unique_id=1965148180]
+position = Vector2(7700, 280)
+script = ExtResource("18_mktsf")
+
+[node name="Passagens" type="Node2D" parent="." unique_id=1797329803]
+
+[node name="PortaRaizes" type="Area2D" parent="Passagens" unique_id=1713473364]
+position = Vector2(10455, 280)
+script = ExtResource("19_qkfvj")
+cena = "res://scenes/tela3.tscn"
+chegada = "DaFloresta"
+texto = "Raízes Antigas →"
+
+[node name="DeRaizes" type="Marker2D" parent="Passagens" unique_id=989741193]
+position = Vector2(10250, 190)
+script = ExtResource("20_ghi7b")
+olhando_para_direita = false
+
+[node name="Altares" type="Node2D" parent="." unique_id=607985456]
+
+[node name="AltarTorre" type="Node2D" parent="Altares" unique_id=689257238]
+position = Vector2(4580, 280)
+script = ExtResource("21_3rntx")
+altar_id = "f2_a1"
+
+[node name="AltarBosque" type="Node2D" parent="Altares" unique_id=1733482550]
+position = Vector2(7250, 280)
+script = ExtResource("21_3rntx")
+altar_id = "f2_a2"
+
+[node name="FragmentoAlto" type="Node2D" parent="Altares" unique_id=131665097]
+position = Vector2(-650, -360)
+script = ExtResource("22_1hb6w")
+fragmento_id = "f2_f1"

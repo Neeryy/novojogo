@@ -1,0 +1,13 @@
+{
+  "args_summary": "edit_script",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001998/files/scripts/segredo.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/segredo.gd"
+    }
+  ],
+  "id": "001998",
+  "timestamp": 1795927394.0,
+  "tool": "edit_script"
+}

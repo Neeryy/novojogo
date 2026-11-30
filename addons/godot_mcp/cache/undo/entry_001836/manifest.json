@@ -1,0 +1,13 @@
+{
+  "args_summary": "edit_script",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001836/files/scripts/tela3.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/tela3.gd"
+    }
+  ],
+  "id": "001836",
+  "timestamp": 1795586951.0,
+  "tool": "edit_script"
+}

@@ -1,0 +1,13 @@
+{
+  "args_summary": "set_node_properties(scene_path=res://scenes/tela3.tscn, node_path=Plataformas/R1)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001859/files/scenes/tela3.tscn",
+      "kind": "snapshot",
+      "path": "res://scenes/tela3.tscn"
+    }
+  ],
+  "id": "001859",
+  "timestamp": 1795624000.0,
+  "tool": "set_node_properties"
+}

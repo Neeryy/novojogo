@@ -1,0 +1,209 @@
+{
+  "coworkUserFilesPath": "C:\\Users\\gabri\\Claude",
+  "preferences": {
+    "coworkBrowserToolsEnabled": true,
+    "coworkPreferredBrowser": "chrome",
+    "launchPreviewPersistedWorkspaces": [],
+    "launchPreviewSessionScopedSessions": [],
+    "localAgentModeTrustedFolders": [
+      "C:\\Users\\gabri\\Downloads\\stitch_modern_banking_ui_redesign\\stitch_modern_banking_ui_redesign"
+    ],
+    "remoteSessionFolderGrants": {
+      "session_017BAyMBp3oMxr4tkYqyruvC": [
+        "C:\\Users\\gabri\\Downloads\\stitch_apptenfront_redesign\\stitch_apptenfront_redesign"
+      ],
+      "session_017BAyMDwfz6xP7ZBpvFnTsB": [
+        "C:\\Users\\gabri\\Downloads"
+      ],
+      "session_017BAyMFEdExZpZUtBwLhpVS": [
+        "C:\\Users\\gabri\\Downloads\\stitch_modern_banking_ui_redesign\\stitch_modern_banking_ui_redesign"
+      ]
+    },
+    "coworkLegacyRootGrantsPruned": true,
+    "coworkScheduledTasksEnabled": true,
+    "orgWorkAcrossAppsDisabled": false,
+    "ccdScheduledTasksEnabled": true,
+    "httpCacheZstdLatched": true,
+    "sidebarMode": "chat",
+    "bypassPermissionsGateByAccount": {
+      "32026a32-fd69-42b3-a0d6-c29356bd0516": false,
+      "fd04020d-3d7f-436b-892f-146c459d813c": true
+    },
+    "coworkWebSearchEnabled": true,
+    "coworkModelAutoFallbackByAccount": {
+      "32026a32-fd69-42b3-a0d6-c29356bd0516": true,
+      "fd04020d-3d7f-436b-892f-146c459d813c": true
+    },
+    "remoteToolsDeviceName": "gabriel",
+    "epitaxyPrefs": {
+      "starred-local-code-sessions": [],
+      "starred-cowork-spaces": [],
+      "starred-session-groups": [],
+      "starred-local-routines": [],
+      "dframe-group-scopes": {},
+      "dframe-local-slice": {
+        "pinnedOrder": [],
+        "homeProjectsPinnedOrder": []
+      },
+      "dframe-code-sections": {
+        "32026a32-fd69-42b3-a0d6-c29356bd0516/8d6dd344-23a6-43eb-b329-614c51639b8d": {
+          "sections": [
+            {
+              "id": "pinned",
+              "kind": "pinned",
+              "v": 2,
+              "name": "",
+              "order": 0,
+              "sortBy": "recency",
+              "ascending": false,
+              "show": {
+                "metadata": false,
+                "emptyGroups": false,
+                "sideChats": false,
+                "slack": true
+              },
+              "collapsed": false,
+              "shown": true
+            },
+            {
+              "id": "routines",
+              "kind": "routines",
+              "v": 2,
+              "name": "",
+              "order": 1,
+              "sortBy": "recency",
+              "ascending": false,
+              "show": {
+                "metadata": false,
+                "emptyGroups": false,
+                "sideChats": false,
+                "slack": true
+              },
+              "collapsed": true,
+              "shown": false
+            },
+            {
+              "id": "sessions",
+              "kind": "sessions",
+              "v": 2,
+              "name": "",
+              "order": 2,
+              "sortBy": "recency",
+              "ascending": false,
+              "show": {
+                "metadata": false,
+                "emptyGroups": false,
+                "sideChats": false,
+                "slack": true
+              },
+              "collapsed": false,
+              "shown": true
+            }
+          ],
+          "migratedFrom": 1,
+          "prefsSeeded": true
+        },
+        "fd04020d-3d7f-436b-892f-146c459d813c/2bdf031a-84dd-427e-ae5c-330e610a8a8b": {
+          "sections": [
+            {
+              "id": "pinned",
+              "kind": "pinned",
+              "v": 2,
+              "name": "",
+              "order": 0,
+              "sortBy": "recency",
+              "ascending": false,
+              "show": {
+                "metadata": false,
+                "emptyGroups": false,
+                "sideChats": false,
+                "slack": true
+              },
+              "collapsed": false,
+              "shown": true
+            },
+            {
+              "id": "routines",
+              "kind": "routines",
+              "v": 2,
+              "name": "",
+              "order": 1,
+              "sortBy": "recency",
+              "ascending": false,
+              "show": {
+                "metadata": false,
+                "emptyGroups": false,
+                "sideChats": false,
+                "slack": true
+              },
+              "collapsed": true,
+              "shown": false
+            },
+            {
+              "id": "sessions",
+              "kind": "sessions",
+              "v": 2,
+              "name": "",
+              "order": 2,
+              "sortBy": "recency",
+              "ascending": false,
+              "show": {
+                "metadata": false,
+                "emptyGroups": false,
+                "sideChats": false,
+                "slack": true
+              },
+              "collapsed": false,
+              "shown": true
+            }
+          ],
+          "migratedFrom": 1,
+          "prefsSeeded": true
+        }
+      },
+      "desktop-frame.paneStore.v1": {
+        "state": {
+          "extraPanesByMode": {},
+          "colWeightsByMode": {},
+          "rowSplit": 0.5,
+          "draftNonce": 0,
+          "lastPrimaryCodeSession": null
+        },
+        "version": 4
+      }
+    },
+    "coworkHipaaRestricted": false,
+    "remoteChatFolderGrants": {
+      "cd7a05bd-517d-475f-8da5-314f1eda7583": {
+        "orgUuid": "8d6dd344-23a6-43eb-b329-614c51639b8d",
+        "accountUuid": "32026a32-fd69-42b3-a0d6-c29356bd0516",
+        "folders": [
+          "C:\\Users\\gabri\\Documents\\GitHub\\novojogo"
+        ]
+      }
+    },
+    "remoteChatFolderAccessReports": {
+      "cd7a05bd-517d-475f-8da5-314f1eda7583": {
+        "orgUuid": "8d6dd344-23a6-43eb-b329-614c51639b8d",
+        "accountUuid": "32026a32-fd69-42b3-a0d6-c29356bd0516",
+        "generation": 1795375473872,
+        "digest": "64foQpcEGVTni5sebbHABZ",
+        "settled": true
+      }
+    },
+    "remoteFolderConsentMemory": [
+      "C:\\Users\\gabri\\Documents\\GitHub\\novojogo"
+    ]
+  },
+  "mcpServers": {
+    "godot": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "godot-mcp-server"
+      ]
+    }
+  }
+}

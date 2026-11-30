@@ -194,4 +194,4 @@ func _finish() -> void:
 	tw.tween_callback(func():
 		Game.cutscene = false
 		Game.pending_load = {}
-		get_tree().change_scene_to_file(Game.GAME_SCENE))
+		get_tree().change_scene_to_file(Game.FOREST2_SCENE))   # 2ª tela: Floresta Alta

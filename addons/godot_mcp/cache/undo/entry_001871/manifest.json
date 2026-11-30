@@ -1,0 +1,13 @@
+{
+  "args_summary": "batch_execute",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001871/files/scripts/skill_tree.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/skill_tree.gd"
+    }
+  ],
+  "id": "001871",
+  "timestamp": 1795624895.0,
+  "tool": "batch_execute"
+}

@@ -1,0 +1,168 @@
+{
+  "args_summary": "batch_execute",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001850/files/assets/npc/h2_pose_0.png",
+      "kind": "deleted",
+      "path": "res://assets/npc/h2_pose_0.png"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001850/files/assets/npc/h2_pose_0.png.import",
+      "kind": "deleted",
+      "path": "res://assets/npc/h2_pose_0.png.import"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001850/files/assets/npc/h2_pose_1.png",
+      "kind": "deleted",
+      "path": "res://assets/npc/h2_pose_1.png"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001850/files/assets/npc/h2_pose_1.png.import",
+      "kind": "deleted",
+      "path": "res://assets/npc/h2_pose_1.png.import"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001850/files/assets/npc/h2_pose_2.png",
+      "kind": "deleted",
+      "path": "res://assets/npc/h2_pose_2.png"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001850/files/assets/npc/h2_pose_2.png.import",
+      "kind": "deleted",
+      "path": "res://assets/npc/h2_pose_2.png.import"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001850/files/assets/npc/h2_pose_3.png",
+      "kind": "deleted",
+      "path": "res://assets/npc/h2_pose_3.png"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001850/files/assets/npc/h2_pose_3.png.import",
+      "kind": "deleted",
+      "path": "res://assets/npc/h2_pose_3.png.import"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001850/files/assets/npc/h2_pose_4.png",
+      "kind": "deleted",
+      "path": "res://assets/npc/h2_pose_4.png"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001850/files/assets/npc/h2_pose_4.png.import",
+      "kind": "deleted",
+      "path": "res://assets/npc/h2_pose_4.png.import"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001850/files/assets/npc/h2_pose_5.png",
+      "kind": "deleted",
+      "path": "res://assets/npc/h2_pose_5.png"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001850/files/assets/npc/h2_pose_5.png.import",
+      "kind": "deleted",
+      "path": "res://assets/npc/h2_pose_5.png.import"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001850/files/assets/npc/h2_pose_6.png",
+      "kind": "deleted",
+      "path": "res://assets/npc/h2_pose_6.png"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001850/files/assets/npc/h2_pose_6.png.import",
+      "kind": "deleted",
+      "path": "res://assets/npc/h2_pose_6.png.import"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001850/files/assets/npc/h2_pose_7.png",
+      "kind": "deleted",
+      "path": "res://assets/npc/h2_pose_7.png"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001850/files/assets/npc/h2_pose_7.png.import",
+      "kind": "deleted",
+      "path": "res://assets/npc/h2_pose_7.png.import"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001850/files/assets/npc/h2_parado_0.png",
+      "kind": "deleted",
+      "path": "res://assets/npc/h2_parado_0.png"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001850/files/assets/npc/h2_parado_0.png.import",
+      "kind": "deleted",
+      "path": "res://assets/npc/h2_parado_0.png.import"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001850/files/assets/npc/h2_parado_1.png",
+      "kind": "deleted",
+      "path": "res://assets/npc/h2_parado_1.png"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001850/files/assets/npc/h2_parado_1.png.import",
+      "kind": "deleted",
+      "path": "res://assets/npc/h2_parado_1.png.import"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001850/files/assets/npc/h2_parado_2.png",
+      "kind": "deleted",
+      "path": "res://assets/npc/h2_parado_2.png"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001850/files/assets/npc/h2_parado_2.png.import",
+      "kind": "deleted",
+      "path": "res://assets/npc/h2_parado_2.png.import"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001850/files/assets/npc/h2_parado_3.png",
+      "kind": "deleted",
+      "path": "res://assets/npc/h2_parado_3.png"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001850/files/assets/npc/h2_parado_3.png.import",
+      "kind": "deleted",
+      "path": "res://assets/npc/h2_parado_3.png.import"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001850/files/assets/npc/h2_parado_4.png",
+      "kind": "deleted",
+      "path": "res://assets/npc/h2_parado_4.png"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001850/files/assets/npc/h2_parado_4.png.import",
+      "kind": "deleted",
+      "path": "res://assets/npc/h2_parado_4.png.import"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001850/files/assets/npc/h2_parado_5.png",
+      "kind": "deleted",
+      "path": "res://assets/npc/h2_parado_5.png"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001850/files/assets/npc/h2_parado_5.png.import",
+      "kind": "deleted",
+      "path": "res://assets/npc/h2_parado_5.png.import"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001850/files/assets/npc/h2_parado_6.png",
+      "kind": "deleted",
+      "path": "res://assets/npc/h2_parado_6.png"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001850/files/assets/npc/h2_parado_6.png.import",
+      "kind": "deleted",
+      "path": "res://assets/npc/h2_parado_6.png.import"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001850/files/assets/npc/h2_parado_7.png",
+      "kind": "deleted",
+      "path": "res://assets/npc/h2_parado_7.png"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001850/files/assets/npc/h2_parado_7.png.import",
+      "kind": "deleted",
+      "path": "res://assets/npc/h2_parado_7.png.import"
+    }
+  ],
+  "id": "001850",
+  "timestamp": 1795587003.0,
+  "tool": "batch_execute"
+}

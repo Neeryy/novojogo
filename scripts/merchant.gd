@@ -31,7 +31,7 @@ func _ready() -> void:
 	spr.offset = Vector2(-6, -59)    # pés (y 143 de 168) no chão
 	spr.play()
 	add_child(spr)
-	hint = _label("E  falar", 14, Color(1, 1, 1))
+	hint = _label("E  loja", 14, Color(1, 1, 1))
 	hint.position = Vector2(-30, -200)
 	hint.visible = false
 	add_child(hint)
@@ -77,4 +77,5 @@ func _process(delta: float) -> void:
 func open() -> void:
 	bubble.text = LINES[_line % LINES.size()]
 	_line += 1
-	_bubble_t = 3.5
+	_bubble_t = 2.0
+	load("res://scripts/shop.gd").open_shop(get_tree())

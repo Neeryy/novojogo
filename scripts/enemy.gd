@@ -3,6 +3,9 @@ extends CharacterBody2D
 
 @export_enum("goblin", "rat", "slime") var kind: String = "goblin"
 @export var patrol_distance: float = 140.0   # quanto anda pra cada lado do ponto inicial
+@export var big: bool = false                # versão grande: maior, mais vida, bate mais longe
+@export var cospe: bool = false              # gosma cuspidora (verde): cospe gosma de longe
+var base_col := Color(0.8, 0.82, 1.0)
 
 var max_hp := 3
 var hp := 3
@@ -38,7 +41,7 @@ const ANIMS := {
 func _ready() -> void:
 	add_to_group("enemies")
 	collision_layer = 4          # camada dos inimigos
-	collision_mask = 1           # só bate no cenário (atravessa o jogador)
+	collision_mask = 1 | 8       # só bate no cenário e nas plataformas (atravessa o jogador)
 	start_x = global_position.x
 	match kind:
 		"rat":
@@ -83,6 +86,22 @@ func _ready() -> void:
 		rect.size = Vector2(50, 34); shape.position = Vector2(0, -17)
 	else:
 		rect.size = Vector2(34, 70); shape.position = Vector2(0, -35)
+	if big:
+		var k := 1.6
+		max_hp = max_hp * 3
+		hp = max_hp
+		hit_range += 25.0
+		attack_range += 20.0
+		sight += 60.0
+		speed *= 0.8
+		sprite.scale *= k
+		sprite.position.y *= k
+		sprite.modulate = Color(0.95, 0.72, 1.0)   # gosma roxa (mais forte)
+		rect.size *= k
+		shape.position *= k
+	if cospe:
+		sprite.modulate = Color(0.6, 1.0, 0.55)    # gosma verde (cuspidora)
+	base_col = sprite.modulate
 	shape.shape = rect
 	add_child(shape)
 	_play("walk")
@@ -115,6 +134,13 @@ func _physics_process(delta: float) -> void:
 		_:
 			_think(delta)
 
+	# não anda para fora da beirada (plataformas): para na ponta e volta
+	if is_on_floor() and absf(velocity.x) > 1.0 and state != "dead" and state != "hurt" \
+			and not _ground_ahead(signf(velocity.x)):
+		velocity.x = 0.0
+		if state == "patrol":
+			state = "idle"
+			idle_t = 1.0
 	move_and_slide()
 	# passada acompanha a velocidade (sem "patinar"); parado = fica quieto
 	if sprite.animation == &"walk":
@@ -139,11 +165,35 @@ func _physics_process(delta: float) -> void:
 var _last_frame := -1
 
 
+## Tem chão logo à frente? (raio curto pra baixo, um pouco adiante dos pés)
+func _ground_ahead(side: float) -> bool:
+	var space := get_world_2d().direct_space_state
+	var from := global_position + Vector2(side * 30.0, -6.0)
+	var q := PhysicsRayQueryParameters2D.create(from, from + Vector2(0, 40))
+	q.collision_mask = 1 | 8
+	q.exclude = [get_rid()]
+	return not space.intersect_ray(q).is_empty()
+
+
 func _think(delta: float) -> void:
 	if Game.cutscene:   # durante conversa os inimigos esperam
 		velocity.x = 0.0
 		_play("idle")
 		return
+	# cuspidora: de longe, para e cospe gosma
+	if cospe and player and is_instance_valid(player) and not player.get("dead"):
+		var pdx := player.global_position.x - global_position.x
+		var pdy := absf(player.global_position.y + 80.0 - global_position.y)
+		if absf(pdx) < 480.0 and pdy < 280.0:
+			state = "chase"
+			dir = signf(pdx) if pdx != 0.0 else dir
+			sprite.flip_h = dir < 0.0
+			velocity.x = 0.0
+			if attack_cd <= 0.0:
+				_start_attack()
+			else:
+				_play("idle")
+			return
 	var see := false
 	var dx := 0.0
 	if player and is_instance_valid(player) and not player.get("dead"):
@@ -200,6 +250,13 @@ func _near_player() -> bool:
 func _try_hit() -> void:
 	if player == null or not is_instance_valid(player):
 		return
+	if Game.cutscene:
+		return   # durante conversa/cena o herói está parado: ninguém bate nele
+	if cospe:
+		var GB = load("res://scripts/gosma_bala.gd")
+		GB.shoot(get_parent(), global_position + Vector2(dir * 20.0, -30.0), player.global_position + Vector2(0, 40), 0.85)
+		Sfx.play("slime_attack", 0.0, 0.1)
+		return
 	var dx := player.global_position.x - global_position.x
 	var dy := absf(player.global_position.y + 80.0 - global_position.y)
 	# só acerta se o jogador estiver na frente e perto
@@ -219,21 +276,30 @@ func take_damage(amount: int, from_x: float = INF) -> void:
 	# pisca branco
 	var tw := create_tween()
 	sprite.modulate = Color(3, 3, 3)
-	tw.tween_property(sprite, "modulate", Color(0.8, 0.82, 1.0), 0.15)
+	tw.tween_property(sprite, "modulate", base_col, 0.15)
+	# "amassa" com o golpe e volta (dá peso no acerto)
+	if not has_meta("_sc"):
+		set_meta("_sc", sprite.scale)
+	var sc: Vector2 = get_meta("_sc")
+	var tw2 := create_tween()
+	sprite.scale = Vector2(sc.x * 1.25, sc.y * 0.78)
+	tw2.tween_property(sprite, "scale", sc, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	Sfx.play("hit")
 	if hp <= 0:
 		Sfx.play(kind + "_die", 0.0, 0.05)
 		# solta moedas e XP
 		var loot: Array = {"rat": [2, 2], "slime": [1, 3], "goblin": [4, 4]}[kind]
+		if big:
+			loot = [loot[0] * 3, loot[1] * 3]
 		load("res://scripts/drop.gd").spawn(get_parent(), global_position + Vector2(0, -30), loot[0] + randi() % 2, loot[1])
 		state = "dead"
-		velocity = Vector2(push * 120.0, -150.0)
+		velocity = Vector2(push * 300.0, -280.0)   # golpe final arremessa
 		collision_layer = 0
 		sprite.play("die")
 		return
 	Sfx.play({"goblin": "goblin_hurt", "rat": "rat_hurt", "slime": "slime_hurt"}[kind])
 	state = "hurt"
-	velocity = Vector2(push * 220.0, -120.0)
+	velocity = Vector2(push * 260.0, -140.0)
 	dir = -push
 	sprite.flip_h = dir < 0.0
 	sprite.play("hurt")
@@ -244,6 +310,8 @@ func _on_anim_done() -> void:
 		&"attack":
 			state = "chase"
 			attack_cd = {"goblin": 0.9, "rat": 0.7, "slime": 1.2}[kind]
+			if cospe:
+				attack_cd = 2.2
 		&"hurt":
 			state = "chase"
 			attack_cd = maxf(attack_cd, 0.4)

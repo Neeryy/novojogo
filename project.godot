@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="novojogo"
-run/main_scene="res://scenes/menu.tscn"
+run/main_scene="res://scenes/floresta2.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -21,6 +21,8 @@ MCPRuntime="*uid://bcxpjwa11c7ec"
 Game="*res://scripts/game.gd"
 Sfx="*res://scripts/sfx.gd"
 SkillTree="*res://scripts/skill_tree.gd"
+Mapa="*res://scripts/mapa.gd"
+Vfx="*res://scripts/vfx.gd"
 
 [display]
 

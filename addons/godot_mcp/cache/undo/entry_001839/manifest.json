@@ -1,0 +1,13 @@
+{
+  "args_summary": "delete_file(path=res://assets/audio/sfx/dash.ogg.import)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001839/files/assets/audio/sfx/dash.ogg.import",
+      "kind": "deleted",
+      "path": "res://assets/audio/sfx/dash.ogg.import"
+    }
+  ],
+  "id": "001839",
+  "timestamp": 1795586975.0,
+  "tool": "delete_file"
+}

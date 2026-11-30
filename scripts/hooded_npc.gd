@@ -41,12 +41,22 @@ func _ready() -> void:
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	var sf := SpriteFrames.new()
 	sf.remove_animation(&"default")
+	# parado novo (Pixellab): mesma pose de sempre, só a capa balança com o vento. Usa se existir.
+	var pose_nova := ResourceLoader.exists("res://assets/npc/h2_vento_0.png")
 	for anim in ["idle", "walk"]:
 		sf.add_animation(anim)
 		sf.set_animation_speed(anim, 5.0 if anim == "idle" else 9.0)
+		var prefixo := "h2_%s" % anim
+		if anim == "idle" and pose_nova:
+			prefixo = "h2_vento"
+			sf.set_animation_speed(anim, 6.0)
 		var i := 0
-		while ResourceLoader.exists("res://assets/npc/h2_%s_%d.png" % [anim, i]):
-			sf.add_frame(anim, load("res://assets/npc/h2_%s_%d.png" % [anim, i]))
+		while ResourceLoader.exists("res://assets/npc/%s_%d.png" % [prefixo, i]):
+			var dur := 1.0
+			var tex: Texture2D = load("res://assets/npc/%s_%d.png" % [prefixo, i])
+			if prefixo == "h2_vento":
+				tex = _encaixa(tex)
+			sf.add_frame(anim, tex, dur)
 			i += 1
 		if i == 0:
 			sf.add_frame(anim, load("res://assets/npc/h2_side.png"))
@@ -77,6 +87,84 @@ func _ready() -> void:
 	add_child(glow)
 
 
+## A pose nova veio num quadro de 128 px; as outras animações usam 192 px.
+## Coloca a pose num quadro de 192 com os pés na mesma linha das outras (não "pula" ao trocar).
+var _pes_ref := -1
+var _pes_novo := -1
+var _x_ref := 0
+var _x_novo := 0
+
+func _encaixa(tex: Texture2D) -> Texture2D:
+	var img := tex.get_image()
+	if img.is_compressed():
+		img.decompress()
+	img.convert(Image.FORMAT_RGBA8)
+	if img.get_width() >= 192:
+		return tex
+	if _pes_ref < 0:
+		# referência: a pose parada antiga (mesmo desenho do 1º quadro da pose nova)
+		var ref := (load("res://assets/npc/h2_idle_0.png") as Texture2D).get_image()
+		if ref.is_compressed():
+			ref.decompress()
+		var ur := ref.get_used_rect()
+		_pes_ref = ur.position.y + ur.size.y
+		_x_ref = ur.position.x + ur.size.x / 2
+		var un := img.get_used_rect()
+		_pes_novo = un.position.y + un.size.y
+		_x_novo = un.position.x + un.size.x / 2
+	var out := Image.create(192, 192, false, Image.FORMAT_RGBA8)
+	out.blend_rect(img, Rect2i(Vector2i.ZERO, img.get_size()), Vector2i(_x_ref - _x_novo, _pes_ref - _pes_novo))
+	_lanterna.append(_acha_chama(out))
+	return ImageTexture.create_from_image(out)
+
+
+## onde está a chama da lanterna em cada quadro da pose (o brilho acompanha a mão)
+var _lanterna: Array[Vector2] = []
+
+func _acha_chama(img: Image) -> Vector2:
+	var soma := Vector2.ZERO
+	var n := 0
+	for y in img.get_height():
+		for x in img.get_width():
+			var c := img.get_pixel(x, y)
+			if c.a > 0.5 and c.r > 0.85 and c.g > 0.6 and c.b < 0.5:
+				soma += Vector2(x, y)
+				n += 1
+	if n == 0:
+		return Vector2(-1, -1)
+	return soma / n
+
+
+## O rosto dele nunca aparece: o retrato da conversa ganha a sombra do capuz por cima
+## (escuro no meio, sumindo nas bordas). Feito uma vez e guardado.
+static var _retrato_cache: Texture2D
+
+func _rosto_na_sombra() -> Texture2D:
+	if _retrato_cache:
+		return _retrato_cache
+	if not ResourceLoader.exists(NPC_FACE):
+		return null
+	var img := (load(NPC_FACE) as Texture2D).get_image()
+	if img.is_compressed():
+		img.decompress()
+	img.convert(Image.FORMAT_RGBA8)
+	var w := img.get_width()
+	var h := img.get_height()
+	var centro := Vector2(w * 0.5, h * 0.56)
+	var raio := Vector2(w * 0.30, h * 0.36)
+	for y in h:
+		for x in w:
+			var d := ((Vector2(x, y) - centro) / raio).length()
+			var k := clampf(1.25 - d, 0.0, 1.0)       # 1 = sombra total no meio
+			if k <= 0.0:
+				continue
+			var c := img.get_pixel(x, y)
+			var s := lerpf(1.0, 0.04, smoothstep(0.0, 0.55, k))
+			img.set_pixel(x, y, Color(c.r * s, c.g * s, c.b * s * 1.1, c.a))
+	_retrato_cache = ImageTexture.create_from_image(img)
+	return _retrato_cache
+
+
 func _glow_tex() -> Texture2D:
 	var img := Image.create(32, 32, false, Image.FORMAT_RGBA8)
 	for y in 32:
@@ -91,7 +179,14 @@ func _glow_tex() -> Texture2D:
 func _process(delta: float) -> void:
 	_t += delta
 	if glow and not leaving:
-		glow.position.x = -25.0 if sprite.flip_h else 25.0
+		var padrao := Vector2(-25.0 if sprite.flip_h else 25.0, -78.0)
+		if not (sprite.animation == &"idle" and sprite.frame < _lanterna.size() and _lanterna[sprite.frame].x >= 0.0):
+			glow.position = padrao
+		elif sprite.animation == &"idle" and sprite.frame < _lanterna.size() and _lanterna[sprite.frame].x >= 0.0:
+			var alvo := (_lanterna[sprite.frame] - Vector2(96, 96)) * sprite.scale
+			if sprite.flip_h:
+				alvo.x = -alvo.x
+			glow.position = glow.position.lerp(sprite.position + alvo, minf(1.0, delta * 10.0))
 		glow.modulate.a = 0.5 + 0.08 * sin(_t * 7.0) + 0.04 * sin(_t * 13.0)
 	if talking:
 		_type_text(delta)
@@ -194,7 +289,7 @@ func _show_speaker() -> void:
 	if who == "npc":
 		name_label.text = NPC_NAME
 		name_label.add_theme_color_override("font_color", Color(1.0, 0.82, 0.45))
-		face.texture = load(NPC_FACE) if ResourceLoader.exists(NPC_FACE) else null
+		face.texture = _rosto_na_sombra()
 	else:
 		var lady := bool(player.get("is_lady"))
 		name_label.text = "Você"

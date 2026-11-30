@@ -1,0 +1,13 @@
+{
+  "args_summary": "edit_script",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001810/files/scripts/devorador.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/devorador.gd"
+    }
+  ],
+  "id": "001810",
+  "timestamp": 1795582961.0,
+  "tool": "edit_script"
+}

@@ -1,0 +1,13 @@
+{
+  "args_summary": "delete_file(path=res://assets/audio/sfx/slide.ogg.import)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001845/files/assets/audio/sfx/slide.ogg.import",
+      "kind": "deleted",
+      "path": "res://assets/audio/sfx/slide.ogg.import"
+    }
+  ],
+  "id": "001845",
+  "timestamp": 1795586979.0,
+  "tool": "delete_file"
+}

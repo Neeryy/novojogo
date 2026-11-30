@@ -1,0 +1,1066 @@
+{
+"player/branch_0.png": [
+"10_Idle-side_view_young_man_drops_dow.zip",
+0,
+0,
+0,
+0,
+0.0
+],
+"player/branch_1.png": [
+"4_Idle-side_view_facing_right_the_yo.zip",
+0,
+1,
+0,
+0,
+0.0
+],
+"player/branch_2.png": [
+"4_Idle-side_view_facing_right_the_yo.zip",
+0,
+2,
+0,
+0,
+0.0
+],
+"player/branch_3.png": [
+"4_Idle-side_view_facing_right_the_yo.zip",
+0,
+3,
+0,
+0,
+0.0
+],
+"player/branch_4.png": [
+"4_Idle-side_view_facing_right_the_yo.zip",
+0,
+4,
+0,
+0,
+0.0
+],
+"player/branch_5.png": [
+"4_Idle-side_view_facing_right_the_yo.zip",
+0,
+5,
+0,
+0,
+0.0
+],
+"player/branch_6.png": [
+"4_Idle-side_view_facing_right_the_yo.zip",
+0,
+6,
+0,
+0,
+0.0
+],
+"player/branch_7.png": [
+"4_Idle-side_view_facing_right_the_yo.zip",
+0,
+7,
+0,
+0,
+0.0
+],
+"player/branch_8.png": [
+"4_Idle-side_view_facing_right_the_yo.zip",
+0,
+8,
+0,
+0,
+0.0
+],
+"player/cast_0.png": [
+"7_Idle-Fireball_beta.zip",
+0,
+0,
+0,
+2,
+0.0
+],
+"player/cast_1.png": [
+"7_Idle-Fireball_beta.zip",
+0,
+1,
+0,
+4,
+0.0
+],
+"player/cast_2.png": [
+"7_Idle-Fireball_beta.zip",
+0,
+2,
+0,
+17,
+0.0
+],
+"player/cast_3.png": [
+"7_Idle-Fireball_beta.zip",
+0,
+3,
+0,
+16,
+0.0
+],
+"player/cast_4.png": [
+"7_Idle-Fireball_beta.zip",
+0,
+4,
+0,
+13,
+0.0
+],
+"player/cast_5.png": [
+"7_Idle-Fireball_beta.zip",
+0,
+5,
+0,
+6,
+0.0
+],
+"player/crouch_0.png": [
+"18_Idle-Crouching.zip",
+0,
+0,
+-3,
+0,
+0.0
+],
+"player/crouch_1.png": [
+"18_Idle-Crouching.zip",
+0,
+1,
+-3,
+0,
+0.0
+],
+"player/crouch_2.png": [
+"18_Idle-Crouching.zip",
+0,
+2,
+-3,
+4,
+0.0
+],
+"player/crouchn_0.png": [
+"13_Idle-side_view_facing_right_a_long.zip",
+0,
+1,
+0,
+0,
+0.0
+],
+"player/crouchn_1.png": [
+"13_Idle-side_view_facing_right_a_long.zip",
+0,
+2,
+0,
+0,
+0.0
+],
+"player/crouchn_2.png": [
+"13_Idle-side_view_facing_right_a_long.zip",
+0,
+3,
+0,
+0,
+0.0
+],
+"player/crouchn_3.png": [
+"13_Idle-side_view_facing_right_a_long.zip",
+0,
+4,
+0,
+0,
+0.0
+],
+"player/crouchn_4.png": [
+"13_Idle-side_view_facing_right_a_long.zip",
+0,
+5,
+0,
+0,
+0.0
+],
+"player/crouchn_5.png": [
+"13_Idle-side_view_facing_right_a_long.zip",
+0,
+6,
+0,
+0,
+0.0
+],
+"player/crouchn_6.png": [
+"13_Idle-side_view_facing_right_a_long.zip",
+0,
+7,
+0,
+0,
+0.0
+],
+"player/crouchn_7.png": [
+"11_Idle-crouch_walk_in_place_staying.zip",
+0,
+0,
+0,
+0,
+0.0
+],
+"player/crouchwalk_0.png": [
+"11_Idle-crouch_walk_in_place_staying.zip",
+0,
+0,
+0,
+0,
+0.0
+],
+"player/crouchwalk_1.png": [
+"11_Idle-crouch_walk_in_place_staying.zip",
+0,
+1,
+0,
+0,
+0.0
+],
+"player/crouchwalk_2.png": [
+"11_Idle-crouch_walk_in_place_staying.zip",
+0,
+2,
+0,
+0,
+0.0
+],
+"player/crouchwalk_3.png": [
+"11_Idle-crouch_walk_in_place_staying.zip",
+0,
+3,
+0,
+0,
+0.0
+],
+"player/crouchwalk_4.png": [
+"11_Idle-crouch_walk_in_place_staying.zip",
+0,
+4,
+0,
+0,
+0.0
+],
+"player/crouchwalk_5.png": [
+"11_Idle-crouch_walk_in_place_staying.zip",
+0,
+5,
+0,
+0,
+0.0
+],
+"player/fall_0.png": [
+"20_Idle-Running_Jump.zip",
+0,
+3,
+-18,
+23,
+0.0
+],
+"player/fall_1.png": [
+"20_Idle-Running_Jump.zip",
+0,
+4,
+-24,
+18,
+0.0
+],
+"player/fall_2.png": [
+"20_Idle-Running_Jump.zip",
+0,
+5,
+-25,
+14,
+0.0
+],
+"player/flip_0.png": [
+"17_Idle-Front_Flip_beta.zip",
+0,
+1,
+-3,
+0,
+0.0
+],
+"player/flip_1.png": [
+"17_Idle-Front_Flip_beta.zip",
+0,
+2,
+-3,
+0,
+0.0
+],
+"player/flip_2.png": [
+"17_Idle-Front_Flip_beta.zip",
+0,
+3,
+-3,
+0,
+0.0
+],
+"player/flip_3.png": [
+"17_Idle-Front_Flip_beta.zip",
+0,
+4,
+-3,
+0,
+0.0
+],
+"player/hurt_0.png": [
+"5_Idle-Taking_Punch_beta.zip",
+0,
+0,
+0,
+0,
+0.0
+],
+"player/hurt_1.png": [
+"5_Idle-Taking_Punch_beta.zip",
+0,
+1,
+0,
+0,
+0.0
+],
+"player/hurt_2.png": [
+"5_Idle-Taking_Punch_beta.zip",
+0,
+2,
+0,
+0,
+0.0
+],
+"player/hurt_3.png": [
+"5_Idle-Taking_Punch_beta.zip",
+0,
+3,
+0,
+0,
+0.0
+],
+"player/hurt_4.png": [
+"5_Idle-Taking_Punch_beta.zip",
+0,
+4,
+0,
+0,
+0.0
+],
+"player/hurt_5.png": [
+"5_Idle-Taking_Punch_beta.zip",
+0,
+5,
+0,
+0,
+0.0
+],
+"player/idle_0.png": [
+"23_Idle-Breathing_Idle.zip",
+0,
+0,
+-3,
+0,
+0.0
+],
+"player/idle_1.png": [
+"23_Idle-Breathing_Idle.zip",
+0,
+1,
+-3,
+0,
+0.0
+],
+"player/idle_2.png": [
+"23_Idle-Breathing_Idle.zip",
+0,
+2,
+-3,
+0,
+0.0
+],
+"player/idle_3.png": [
+"23_Idle-Breathing_Idle.zip",
+0,
+3,
+-3,
+0,
+0.0
+],
+"player/idle_side.png": [
+"10_Idle-side_view_young_man_drops_dow.zip",
+0,
+0,
+0,
+0,
+0.0
+],
+"player/jump_0.png": [
+"20_Idle-Running_Jump.zip",
+0,
+0,
+-10,
+18,
+0.0
+],
+"player/jump_1.png": [
+"20_Idle-Running_Jump.zip",
+0,
+1,
+-24,
+13,
+0.0
+],
+"player/jump_2.png": [
+"20_Idle-Running_Jump.zip",
+0,
+2,
+-20,
+22,
+0.0
+],
+"player/jump_air.png": [
+"22_Idle-Jumping_Alt_1.zip",
+0,
+3,
+-3,
+24,
+0.0
+],
+"player/kick_0.png": [
+"14_Idle-Roundhouse_Kick_beta.zip",
+0,
+0,
+-3,
+7,
+0.0
+],
+"player/kick_1.png": [
+"14_Idle-Roundhouse_Kick_beta.zip",
+0,
+1,
+-3,
+7,
+0.0
+],
+"player/kick_2.png": [
+"14_Idle-Roundhouse_Kick_beta.zip",
+0,
+2,
+-3,
+7,
+0.0
+],
+"player/kick_3.png": [
+"14_Idle-Roundhouse_Kick_beta.zip",
+0,
+3,
+-3,
+7,
+0.0
+],
+"player/kick_4.png": [
+"14_Idle-Roundhouse_Kick_beta.zip",
+0,
+4,
+-3,
+7,
+0.0
+],
+"player/kick_5.png": [
+"14_Idle-Roundhouse_Kick_beta.zip",
+0,
+5,
+-3,
+7,
+0.0
+],
+"player/kick_6.png": [
+"14_Idle-Roundhouse_Kick_beta.zip",
+0,
+6,
+-3,
+7,
+0.0
+],
+"player/kneel_0.png": [
+"10_Idle-side_view_young_man_drops_dow.zip",
+0,
+0,
+0,
+0,
+0.0
+],
+"player/kneel_1.png": [
+"3_Idle-side_view_facing_right_the_yo.zip",
+0,
+1,
+0,
+0,
+0.0
+],
+"player/kneel_2.png": [
+"3_Idle-side_view_facing_right_the_yo.zip",
+0,
+2,
+0,
+0,
+0.0
+],
+"player/kneel_3.png": [
+"3_Idle-side_view_facing_right_the_yo.zip",
+0,
+3,
+0,
+0,
+0.0
+],
+"player/kneel_4.png": [
+"3_Idle-side_view_facing_right_the_yo.zip",
+0,
+4,
+0,
+0,
+0.0
+],
+"player/kneel_5.png": [
+"3_Idle-side_view_facing_right_the_yo.zip",
+0,
+5,
+0,
+0,
+0.0
+],
+"player/kneel_6.png": [
+"3_Idle-side_view_facing_right_the_yo.zip",
+0,
+6,
+0,
+0,
+0.0
+],
+"player/kneel_7.png": [
+"3_Idle-side_view_facing_right_the_yo.zip",
+0,
+7,
+0,
+0,
+0.0
+],
+"player/kneel_8.png": [
+"3_Idle-side_view_facing_right_the_yo.zip",
+0,
+8,
+0,
+0,
+0.0
+],
+"player/land_0.png": [
+"20_Idle-Running_Jump.zip",
+0,
+6,
+-15,
+20,
+0.0
+],
+"player/land_1.png": [
+"20_Idle-Running_Jump.zip",
+0,
+7,
+-8,
+31,
+0.0
+],
+"player/pickup_0.png": [
+"6_Idle-Picking_Up_beta.zip",
+0,
+0,
+0,
+0,
+0.0
+],
+"player/pickup_1.png": [
+"6_Idle-Picking_Up_beta.zip",
+0,
+1,
+0,
+0,
+0.0
+],
+"player/pickup_2.png": [
+"6_Idle-Picking_Up_beta.zip",
+0,
+2,
+0,
+0,
+0.0
+],
+"player/pickup_3.png": [
+"6_Idle-Picking_Up_beta.zip",
+0,
+3,
+0,
+0,
+0.0
+],
+"player/pickup_4.png": [
+"6_Idle-Picking_Up_beta.zip",
+0,
+4,
+0,
+0,
+0.0
+],
+"player/punch2_0.png": [
+"15_Idle-Cross_Punch_beta.zip",
+0,
+0,
+-3,
+2,
+0.0
+],
+"player/punch2_1.png": [
+"15_Idle-Cross_Punch_beta.zip",
+0,
+1,
+-3,
+2,
+0.0
+],
+"player/punch2_2.png": [
+"15_Idle-Cross_Punch_beta.zip",
+0,
+2,
+-3,
+2,
+0.0
+],
+"player/punch2_3.png": [
+"15_Idle-Cross_Punch_beta.zip",
+0,
+3,
+-3,
+2,
+0.0
+],
+"player/punch2_4.png": [
+"15_Idle-Cross_Punch_beta.zip",
+0,
+4,
+-3,
+2,
+0.0
+],
+"player/punch2_5.png": [
+"15_Idle-Cross_Punch_beta.zip",
+0,
+5,
+-3,
+2,
+0.0
+],
+"player/run_0.png": [
+"19_Idle-Running_8_frames.zip",
+0,
+0,
+-3,
+2,
+0.0
+],
+"player/run_1.png": [
+"19_Idle-Running_8_frames.zip",
+0,
+1,
+-3,
+2,
+0.0
+],
+"player/run_2.png": [
+"19_Idle-Running_8_frames.zip",
+0,
+2,
+-3,
+2,
+0.0
+],
+"player/run_3.png": [
+"19_Idle-Running_8_frames.zip",
+0,
+3,
+-3,
+2,
+0.0
+],
+"player/run_4.png": [
+"19_Idle-Running_8_frames.zip",
+0,
+4,
+-3,
+2,
+0.0
+],
+"player/run_5.png": [
+"19_Idle-Running_8_frames.zip",
+0,
+5,
+-3,
+2,
+0.0
+],
+"player/run_6.png": [
+"19_Idle-Running_8_frames.zip",
+0,
+6,
+-3,
+2,
+0.0
+],
+"player/run_7.png": [
+"19_Idle-Running_8_frames.zip",
+0,
+7,
+-3,
+2,
+0.0
+],
+"player/slide_0.png": [
+"16_Idle-Slide_beta.zip",
+0,
+0,
+-3,
+0,
+0.0
+],
+"player/slide_1.png": [
+"16_Idle-Slide_beta.zip",
+0,
+1,
+-3,
+-1,
+0.0
+],
+"player/slide_2.png": [
+"16_Idle-Slide_beta.zip",
+0,
+2,
+-3,
+4,
+0.0
+],
+"player/slide_3.png": [
+"16_Idle-Slide_beta.zip",
+0,
+3,
+-3,
+-9,
+0.0
+],
+"player/slide_4.png": [
+"16_Idle-Slide_beta.zip",
+0,
+4,
+-3,
+3,
+0.0
+],
+"player/turn_0.png": [
+"12_Idle-a_long-haired_shirtless_young.zip",
+0,
+1,
+0,
+0,
+0.0
+],
+"player/turn_1.png": [
+"12_Idle-a_long-haired_shirtless_young.zip",
+0,
+2,
+0,
+0,
+0.0
+],
+"player/turn_2.png": [
+"12_Idle-a_long-haired_shirtless_young.zip",
+0,
+3,
+0,
+-1,
+0.0
+],
+"player/turn_3.png": [
+"12_Idle-a_long-haired_shirtless_young.zip",
+0,
+4,
+0,
+0,
+0.0
+],
+"player/turn_4.png": [
+"12_Idle-a_long-haired_shirtless_young.zip",
+0,
+5,
+0,
+0,
+0.0
+],
+"player/turn_5.png": [
+"12_Idle-a_long-haired_shirtless_young.zip",
+0,
+6,
+0,
+0,
+0.0
+],
+"player/turn_6.png": [
+"12_Idle-a_long-haired_shirtless_young.zip",
+0,
+7,
+0,
+0,
+0.0
+],
+"player/turn_7.png": [
+"12_Idle-a_long-haired_shirtless_young.zip",
+0,
+8,
+0,
+0,
+0.0
+],
+"player/walk_0.png": [
+"24_Idle-Walking_8_frames.zip",
+1,
+0,
+-3,
+0,
+0.0
+],
+"player/walk_1.png": [
+"24_Idle-Walking_8_frames.zip",
+1,
+1,
+-3,
+0,
+0.0
+],
+"player/walk_2.png": [
+"24_Idle-Walking_8_frames.zip",
+1,
+2,
+-3,
+0,
+0.0
+],
+"player/walk_3.png": [
+"24_Idle-Walking_8_frames.zip",
+1,
+3,
+-3,
+0,
+0.0
+],
+"player/walk_4.png": [
+"24_Idle-Walking_8_frames.zip",
+1,
+4,
+-3,
+0,
+0.0
+],
+"player/walk_5.png": [
+"24_Idle-Walking_8_frames.zip",
+1,
+5,
+-3,
+0,
+0.0
+],
+"player/walk_6.png": [
+"24_Idle-Walking_8_frames.zip",
+1,
+6,
+-3,
+0,
+0.0
+],
+"player/walk_7.png": [
+"24_Idle-Walking_8_frames.zip",
+1,
+7,
+-3,
+0,
+0.0
+],
+"werewolf/transform_0.png": [
+"10_Idle-side_view_young_man_drops_dow.zip",
+0,
+0,
+0,
+0,
+0.0
+],
+"werewolf/transform_1.png": [
+"1_Idle-side_view_facing_right_agoniz.zip",
+0,
+1,
+0,
+0,
+0.0
+],
+"werewolf/transform_2.png": [
+"1_Idle-side_view_facing_right_agoniz.zip",
+0,
+2,
+0,
+0,
+0.0
+],
+"werewolf/transform_3.png": [
+"1_Idle-side_view_facing_right_agoniz.zip",
+0,
+3,
+0,
+0,
+0.0
+],
+"werewolf/transform_4.png": [
+"1_Idle-side_view_facing_right_agoniz.zip",
+0,
+4,
+0,
+0,
+0.0
+],
+"werewolf/transform_5.png": [
+"1_Idle-side_view_facing_right_agoniz.zip",
+0,
+5,
+0,
+0,
+0.0
+],
+"werewolf/transform_6.png": [
+"1_Idle-side_view_facing_right_agoniz.zip",
+0,
+6,
+0,
+0,
+0.0
+],
+"werewolf/transform_7.png": [
+"1_Idle-side_view_facing_right_agoniz.zip",
+0,
+7,
+0,
+0,
+0.0
+],
+"werewolf/transform_8.png": [
+"1_Idle-side_view_facing_right_agoniz.zip",
+0,
+8,
+0,
+0,
+0.0
+],
+"player/prone_0.png": [
+"10_Idle-side_view_young_man_drops_dow.zip",
+0,
+0,
+0,
+0,
+0
+],
+"player/prone_1.png": [
+"10_Idle-side_view_young_man_drops_dow.zip",
+0,
+1,
+0,
+0,
+0
+],
+"player/prone_2.png": [
+"10_Idle-side_view_young_man_drops_dow.zip",
+0,
+2,
+0,
+0,
+0
+],
+"player/prone_3.png": [
+"10_Idle-side_view_young_man_drops_dow.zip",
+0,
+3,
+0,
+0,
+0
+],
+"player/prone_4.png": [
+"10_Idle-side_view_young_man_drops_dow.zip",
+0,
+4,
+0,
+0,
+0
+],
+"player/prone_5.png": [
+"10_Idle-side_view_young_man_drops_dow.zip",
+0,
+5,
+0,
+0,
+0
+],
+"player/prone_6.png": [
+"10_Idle-side_view_young_man_drops_dow.zip",
+0,
+6,
+0,
+0,
+0
+],
+"player/prone_7.png": [
+"10_Idle-side_view_young_man_drops_dow.zip",
+0,
+7,
+0,
+0,
+0
+],
+"player/prone_8.png": [
+"10_Idle-side_view_young_man_drops_dow.zip",
+0,
+8,
+0,
+0,
+0
+],
+"player/attack_0.png": [
+"21_Idle-Lead_Jab_beta.zip",
+0,
+0,
+-3,
+-4,
+0.0
+],
+"player/attack_1.png": [
+"21_Idle-Lead_Jab_beta.zip",
+0,
+1,
+-3,
+-1,
+0.0
+],
+"player/attack_2.png": [
+"21_Idle-Lead_Jab_beta.zip",
+0,
+2,
+-3,
+2,
+0.0
+]
+}

@@ -32,6 +32,7 @@ var cutscene := false
 var locked: Dictionary = {}
 const INTRO_SCENE := "res://scenes/intro_video.tscn"
 const PROLOGUE_SCENE := "res://scenes/prologo.tscn"
+const FOREST2_SCENE := "res://scenes/floresta2.tscn"
 
 
 func is_locked(action: String) -> bool:
@@ -40,7 +41,7 @@ func is_locked(action: String) -> bool:
 
 func lock_all_but(allowed: Array) -> void:
 	locked = {}
-	for a in ["jump", "double_jump", "attack", "run", "dash", "magic", "swap", "throw", "weapons", "slide", "transform"]:
+	for a in ["jump", "double_jump", "attack", "run", "dash", "air_dash", "magic", "swap", "throw", "weapons", "slide", "transform"]:
 		locked[a] = not allowed.has(a)
 var flags: Dictionary = {}
 var current_slot := 1
@@ -55,6 +56,18 @@ var coins := 0
 var skill_points := 0
 var skills := {"forca": 0, "arcano": 0, "vigor": 0}
 var talents: Dictionary = {}      # habilidades da árvore nova (id -> nível)
+var items_owned: Array = []       # armaduras e mantos comprados na loja
+var equipped := {"armor": "", "cloak": ""}   # o que está vestido agora
+
+
+## bônus dos equipamentos vestidos (catálogo em shop.gd)
+func gear_stat(key: String) -> float:
+	var total := 0.0
+	for slot in equipped:
+		var id: String = str(equipped[slot])
+		if id != "":
+			total += float(load("res://scripts/shop.gd").item(id).get(key, 0.0))
+	return total
 const SKILL_MAX := 5
 
 
@@ -103,11 +116,96 @@ func mana_cost_mult() -> float:
 
 
 func bonus_hp() -> int:
-	return int(skills.vigor) + talent("c_vida")
+	return int(skills.vigor) + talent("c_vida") + int(gear_stat("hp")) + floori(heart_pieces / 4.0)
+
+
+# ---------------- metroidvania: fragmentos, altar, portas, hitstop ----------------
+var heart_pieces := 0                 # 4 fragmentos = +1 de vida máxima
+var map_data := {}                    # mapa: {cena: {"cells": {"x,y": true}}} — o que já foi explorado
+var respawn := {}                     # {"scene": caminho, "x": .., "y": ..} = último altar
+var next_spawn := ""                  # nome do ponto de chegada ao passar por uma porta
+const FOREST3_SCENE := "res://scenes/tela3.tscn"
+
+
+## Coloca o jogador no lugar certo quando a fase começa:
+## 1) chegando por uma porta (Game.next_spawn) 2) voltando de uma morte no último altar.
+func place_player(fase: Node) -> void:
+	var p := fase.get_node_or_null("Player") as Node2D
+	if p == null or not pending_load.is_empty():
+		return
+	if next_spawn != "":
+		for s in fase.get_tree().get_nodes_in_group("spawns"):
+			if s.name == next_spawn:
+				p.global_position = s.global_position
+				if s.has_method("facing") and p.get("sprite"):
+					p.sprite.flip_h = s.facing() < 0.0
+				break
+		next_spawn = ""
+	elif str(respawn.get("scene", "")) == fase.scene_file_path:
+		p.global_position = Vector2(float(respawn.x), float(respawn.y))
+
+
+## Pausa curtinha quando um golpe acerta: dá peso (hitstop).
+func hitstop(secs := 0.06, scale := 0.05) -> void:
+	if Engine.time_scale < 1.0:
+		return
+	Engine.time_scale = scale
+	await get_tree().create_timer(secs, true, false, true).timeout
+	Engine.time_scale = 1.0
+
+
+## Tremida rápida da câmera (respeita a opção "tremer a tela").
+func shake(power := 6.0, steps := 5) -> void:
+	if not shake_on():
+		return
+	var cam := get_viewport().get_camera_2d()
+	if cam == null:
+		return
+	var tw := cam.create_tween()
+	for i in steps:
+		var k := 1.0 - float(i) / steps
+		tw.tween_property(cam, "offset", Vector2(randf_range(-power, power), randf_range(-power, power)) * k, 0.03)
+	tw.tween_property(cam, "offset", Vector2.ZERO, 0.04)
+
+
+## Tem o pulo duplo? (relíquia do chefe da Tela 3)
+## Teste automático (MCP): estado do jogo.
+## (teste) lista os blocos sólidos da tela atual: [x, y, largura, altura, nome, só_por_cima]
+func dbg_plataformas() -> Array:
+	var out: Array = []
+	var cena := get_tree().current_scene
+	if cena == null:
+		return out
+	var pilha: Array = [cena]
+	while not pilha.is_empty():
+		var n: Node = pilha.pop_back()
+		for c in n.get_children():
+			pilha.append(c)
+		if n is CollisionShape2D and n.shape is RectangleShape2D and not n.disabled:
+			var corpo := n.get_parent()
+			if corpo is StaticBody2D or corpo is AnimatableBody2D:
+				var s: Vector2 = (n.shape as RectangleShape2D).size * n.global_scale.abs()
+				var c2: Vector2 = n.global_position
+				out.append([roundi(c2.x - s.x * 0.5), roundi(c2.y - s.y * 0.5), roundi(s.x), roundi(s.y),
+					str(corpo.name), n.one_way_collision])
+	return out
+
+
+## (teste) arquivo do projeto em base64 (pra mandar uma imagem pro Pixellab)
+func dbg_b64(caminho: String) -> String:
+	return Marshalls.raw_to_base64(FileAccess.get_file_as_bytes(caminho))
+
+
+func dbg_estado() -> Dictionary:
+	return {"paused": get_tree().paused, "time_scale": Engine.time_scale, "fps": Engine.get_frames_per_second()}
+
+
+func has_double_jump() -> bool:
+	return bool(flags.get("has_double_jump", false))
 
 
 func bonus_mana() -> float:
-	return 15.0 * int(skills.vigor) + 10.0 * talent("m_reserva")
+	return 15.0 * int(skills.vigor) + 10.0 * talent("m_reserva") + gear_stat("mana")
 
 
 func reset_progress() -> void:
@@ -120,6 +218,12 @@ func reset_progress() -> void:
 	flags = {}
 	locked = {}
 	playtime = 0.0
+	items_owned = []
+	equipped = {"armor": "", "cloak": ""}
+	heart_pieces = 0
+	respawn = {}
+	next_spawn = ""
+	map_data = {}
 
 var _panel_tex: Texture2D
 var _btn: Texture2D
@@ -346,8 +450,10 @@ func save_game(msg := "Salvando o jogo...") -> bool:
 		"hp": p.hp, "mana": p.mana, "lady": p.is_lady,
 		"level": level, "xp": xp, "coins": coins, "points": skill_points,
 		"skills": skills, "talents": talents, "flags": flags, "branch": p.has_branch,
+		"items": items_owned, "equipped": equipped, "weapons": p.owned_weapons, "weapon": p.weapon_id,
 		"playtime": playtime, "saved_at": Time.get_datetime_string_from_system(false, true),
-		"place": "Prólogo" if get_tree().current_scene.scene_file_path == PROLOGUE_SCENE else "Floresta da Lua",
+		"hearts": heart_pieces, "respawn": respawn, "map": map_data,
+		"place": {PROLOGUE_SCENE: "Prólogo", FOREST2_SCENE: "Floresta Alta", FOREST3_SCENE: "Raízes Antigas"}.get(get_tree().current_scene.scene_file_path, "Floresta da Lua"),
 		"scene": get_tree().current_scene.scene_file_path,
 	}
 	var f := FileAccess.open(slot_path(current_slot), FileAccess.WRITE)
@@ -431,7 +537,14 @@ func load_game(slot := -1) -> bool:
 	skills = {"forca": int(sk.get("forca", 0)), "arcano": int(sk.get("arcano", 0)), "vigor": int(sk.get("vigor", 0))}
 	talents = data.get("talents", {})
 	flags = data.get("flags", {})
+	items_owned = data.get("items", [])
+	var eq = data.get("equipped", {})
+	equipped = {"armor": str(eq.get("armor", "")), "cloak": str(eq.get("cloak", ""))}
 	playtime = float(data.get("playtime", 0.0))
+	heart_pieces = int(data.get("hearts", 0))
+	map_data = data.get("map", {})
+	respawn = data.get("respawn", {})
+	next_spawn = ""
 	get_tree().paused = false
 	locked = {}
 	get_tree().change_scene_to_file(str(data.get("scene", GAME_SCENE)))
@@ -833,6 +946,7 @@ func _page_controls(p: Control) -> void:
 		["Trocar de personagem", "TAB"],
 		["Virar lobisomem / voltar (o rapaz)", "T"],
 		["Árvore de habilidades", "H"],
+		["Mapa", "M   (← → troca de área)"],
 		["Pausa", "ESC"],
 	]:
 		_key_row(p, c[0], c[1])

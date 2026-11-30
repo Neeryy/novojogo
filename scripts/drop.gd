@@ -43,7 +43,7 @@ func _ready() -> void:
 	z_index = 3
 	# acha o chão logo abaixo
 	var q := PhysicsRayQueryParameters2D.create(global_position + Vector2(0, -40), global_position + Vector2(0, 600))
-	q.collision_mask = 1
+	q.collision_mask = 1 | 8   # chão e plataformas
 	var hit := get_world_2d().direct_space_state.intersect_ray(q)
 	if hit:
 		ground_y = hit.position.y - 10.0

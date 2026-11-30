@@ -1,0 +1,13 @@
+{
+  "args_summary": "edit_script",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001902/files/scripts/floresta2.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/floresta2.gd"
+    }
+  ],
+  "id": "001902",
+  "timestamp": 1795628281.0,
+  "tool": "edit_script"
+}

@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/forest_dark/platform.png" id="f6"]
+[ext_resource type="Script" path="res://scripts/plataforma.gd" id="pl"]
+
+[sub_resource type="RectangleShape2D" id="Rect_Platform"]
+size = Vector2(320, 20)
+
+[sub_resource type="RectangleShape2D" id="Rect_PlatformFull"]
+size = Vector2(320, 50)
+
+[node name="Plataforma" type="AnimatableBody2D"]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("pl")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("Rect_Platform")
+one_way_collision = true
+
+[node name="MagicBlock" type="StaticBody2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="MagicBlock"]
+position = Vector2(0, 15)
+shape = SubResource("Rect_PlatformFull")
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-165.5, -19)
+texture = ExtResource("f6")
+centered = false

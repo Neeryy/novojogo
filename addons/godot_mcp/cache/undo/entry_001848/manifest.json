@@ -1,0 +1,13 @@
+{
+  "args_summary": "delete_file(path=res://tools/ver_textura.gd)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001848/files/tools/ver_textura.gd",
+      "kind": "deleted",
+      "path": "res://tools/ver_textura.gd"
+    }
+  ],
+  "id": "001848",
+  "timestamp": 1795586985.0,
+  "tool": "delete_file"
+}

@@ -1,0 +1,13 @@
+{
+  "args_summary": "edit_script",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001800/files/scripts/altar.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/altar.gd"
+    }
+  ],
+  "id": "001800",
+  "timestamp": 1795579728.0,
+  "tool": "edit_script"
+}

@@ -11,6 +11,9 @@
 [ext_resource type="Script" uid="uid://dahng8a5mxnwe" path="res://scripts/torch.gd" id="27_vxglm"]
 [ext_resource type="Script" uid="uid://dd8qpanl6nede" path="res://scripts/stall.gd" id="28_2f3dj"]
 [ext_resource type="Script" uid="uid://catyx88emludl" path="res://scripts/merchant.gd" id="29_yq6so"]
+[ext_resource type="Script" uid="uid://k52rhvjqinlt" path="res://scripts/altar.gd" id="30_fv21b"]
+[ext_resource type="Script" uid="uid://dq00gmq2qt0f2" path="res://scripts/chegada.gd" id="31_qkpxi"]
+[ext_resource type="Script" uid="uid://uhay7v6eite1" path="res://scripts/porta.gd" id="32_5q0nq"]
 [ext_resource type="Texture2D" uid="uid://b5r7cbcubwwap" path="res://assets/forest/deco_35.png" id="d0"]
 [ext_resource type="Texture2D" uid="uid://bmlbldswko4n8" path="res://assets/forest/deco_36.png" id="d1"]
 [ext_resource type="Texture2D" uid="uid://cypegq2nx7rna" path="res://assets/forest/deco_37.png" id="d2"]
@@ -342,7 +345,7 @@ script = ExtResource("6")
 kind = "slime"
 
 [node name="Goblin2" type="CharacterBody2D" parent="." unique_id=1249202736]
-position = Vector2(-1100, 279)
+position = Vector2(-880, 279)
 script = ExtResource("6")
 
 [node name="HoodedNPC" type="Node2D" parent="." unique_id=9093641]
@@ -420,3 +423,22 @@ lanterns = Array[Vector2]([Vector2(10, 73), Vector2(179, 73)])
 [node name="Mercador" type="Node2D" parent="." unique_id=5697638]
 position = Vector2(200, 281)
 script = ExtResource("29_yq6so")
+
+[node name="AltarBencao" type="Node2D" parent="." unique_id=281303926]
+position = Vector2(-1330, 280)
+script = ExtResource("30_fv21b")
+altar_id = "lua_bencao"
+tipo = "bencao"
+
+[node name="Passagens" type="Node2D" parent="." unique_id=223468942]
+
+[node name="DeRaizes" type="Marker2D" parent="Passagens" unique_id=1012098954]
+position = Vector2(-1300, 190)
+script = ExtResource("31_qkpxi")
+
+[node name="PortaRaizes" type="Area2D" parent="Passagens" unique_id=444548270]
+position = Vector2(-1460, 280)
+script = ExtResource("32_5q0nq")
+cena = "res://scenes/tela3.tscn"
+chegada = "DeLua"
+texto = "← Raízes Antigas"

@@ -239,7 +239,7 @@ func _open_menu() -> void:
 	# título sobe e o "pressione" some
 	var tw := create_tween()
 	tw.tween_property(press_label, "modulate:a", 0.0, 0.2)
-	tw.parallel().tween_property(title_box, "position:y", -vp.y * 0.27, 0.6).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(title_box, "position:y", -vp.y * 0.24, 0.6).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	# painel do menu desce do alto e quica no lugar
 	menu_panel = _build_menu()
 	add_child(menu_panel)

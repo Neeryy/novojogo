@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://scripts/portao.gd)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001808/files/scripts/portao.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/portao.gd"
+    }
+  ],
+  "id": "001808",
+  "timestamp": 1795582943.0,
+  "tool": "write_file"
+}

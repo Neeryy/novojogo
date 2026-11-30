@@ -1,0 +1,13 @@
+{
+  "args_summary": "delete_file(path=res://assets/audio/sfx/player_hurt_voice.ogg.import)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_001844/files/assets/audio/sfx/player_hurt_voice.ogg.import",
+      "kind": "deleted",
+      "path": "res://assets/audio/sfx/player_hurt_voice.ogg.import"
+    }
+  ],
+  "id": "001844",
+  "timestamp": 1795586979.0,
+  "tool": "delete_file"
+}

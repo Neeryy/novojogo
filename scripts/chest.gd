@@ -17,16 +17,31 @@ var t := 0.0
 
 func _ready() -> void:
 	add_to_group("pickups")
+	add_to_group("baus")
 	spr = AnimatedSprite2D.new()
 	spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	var sf := SpriteFrames.new()
 	sf.set_animation_loop(&"default", false)
 	sf.set_animation_speed(&"default", 12.0)
-	for i in 4:
-		sf.add_frame(&"default", load("res://assets/props/chest_%d.png" % i))
-	spr.sprite_frames = sf
-	spr.scale = Vector2(2.4, 2.4)
-	spr.position = Vector2(0, -44)         # base do baú na origem (no chão)
+	var novo := ResourceLoader.exists("res://assets/props/bau_fechado.png") and ResourceLoader.exists("res://assets/props/bau_aberto.png")
+	if novo:
+		# baú novo do Pixellab: fechado -> aberto (com ouro brilhando)
+		var fechado: Texture2D = load("res://assets/props/bau_fechado.png")
+		sf.add_frame(&"default", fechado)
+		sf.add_frame(&"default", load("res://assets/props/bau_aberto.png"))
+		sf.set_animation_speed(&"default", 8.0)
+		spr.sprite_frames = sf
+		spr.scale = Vector2(1.05, 1.05)
+		# alinha o fundo do desenho com o chão (a arte tem espaço vazio embaixo)
+		var usado := fechado.get_image().get_used_rect()
+		var fundo := usado.position.y + usado.size.y
+		spr.position = Vector2(0, -(fundo - fechado.get_height() * 0.5) * spr.scale.y + 2.0)
+	else:
+		for i in 4:
+			sf.add_frame(&"default", load("res://assets/props/chest_%d.png" % i))
+		spr.sprite_frames = sf
+		spr.scale = Vector2(2.4, 2.4)
+		spr.position = Vector2(0, -44)         # base do baú na origem (no chão)
 	spr.modulate = Color(0.85, 0.85, 1.0)  # luz da lua
 	add_child(spr)
 	hint = Label.new()
@@ -39,7 +54,7 @@ func _ready() -> void:
 	add_child(hint)
 	if chest_id != "" and Game.flags.get("chest_" + chest_id, false):
 		opened = true
-		spr.frame = 3
+		spr.frame = spr.sprite_frames.get_frame_count(&"default") - 1
 
 
 func _process(delta: float) -> void:
